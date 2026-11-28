@@ -1,0 +1,14 @@
+# Observer Dashboard V2 – Entwicklungs- und Abnahmeplan
+28.11.2026. Nutzer bestätigt die visuelle Richtung des HTML-Klickdummys V2 (Server-Monitoring-Stil). Keine produktive Implementierung in diesem Schritt.
+
+## Grundsätze
+Fünf Tabs: Übersicht, Partie, Modelle, Entwicklung, Experimente. Gemeinsamer Kontext, kompakte visuelle Kennzahlen, Drill-down, keine Textwüste. Geplante Funktionen sichtbar, aber eindeutig nicht verfügbar. Keine Demo-Kurven im produktiven UI. Fehlende Messdaten als unbekannt markieren. Passive Datenanalyse ohne KI-Aufruf; aktive KI-Beobachtung separat.
+
+## Verbindlich: kein Default-KI-Modell
+Initial leere Observer-Auswahl, explizite aktive Auswahl aus dynamischem Katalog, kein automatischer Fallback. Kein API-Aufruf bei Öffnen, Navigation, Kontextwechsel oder Auswahl allein. Bewertung erst nach expliziter Aktion; serverseitig fehlende/ungültige Modellwahl ablehnen. Bei neuer Beobachtungssession Auswahl leer; Modellwahl und eingefrorener Spielpunkt X bei Auftrag protokollieren. Automatische Serien erst später mit expliziter Freigabe, Modell, Taktung, Budget, Stop. Beobachtete Actors sind nicht bewertende Observer.
+
+## Reihenfolge
+OBS-DASH-01: aktueller tatsächlicher Master als einzige Codebasis; Dashboard-Shell mit bestehender Modal-/Theme-/Sprachintegration und echten Replay-Daten für Übersicht (Züge, Ereignisse, Dauer, Limits, Budget), vorhandene GI und vorhandene match-lokale Analysen wiederverwenden. Keine Duplikate. Live/Replay-Kontext, Modellwahl ohne Default. Alte Funktionen erhalten und geplante Tabs als ehrliche leere Zustände. Erster Test mit abgeschlossener SubQ/Nemotron-Partie andy_60355d9e5aff, sofern lokal verfügbar: 30 gültige Züge, 56 Ereignisse, 25 Output-Limits, 98097/95225 Tokens, kein sportlicher Sieger. Rohdaten gegen UI prüfen; 17,9 min gerundeter PDF-Wert, keine exakte Sekundenzahl daraus ableiten. Ohne KI öffnen/navigieren; fehlendes Modell serverseitig ablehnen; bewusst ein Modell wählen und genau eine Bewertung auslösen, Zustand X einfrieren, Replay weiterbewegen, Ergebnis bleibt bei X. Bestehende KI-Einschätzungen und Herkunft erhalten. Live-Test danach.
+OBS-RESOURCE-01/LATENCY-01/AGENCY-01: echte Zeitreihen, Usage, Kosten nur soweit bestätigt, Median/P95 und offene Calls, gültige Aktionen und Fehlversuche, Datenabdeckung. Danach Spatial, Multi-Actor/Observer-Vergleich, historische Stichtage und externe Referenzen. Observer 3.0: kontrollierte Prüfintervalle, Synchronisation/Gating zunächst Replay-Experiment, später explizit gewählte Live-Experimente. Referenzen: ANDY_RESEARCH_OBSERVER_REALTIME_ROADMAP_2026-11-28.md und ANDY_RESEARCH_COGNITIVE_SYNCHRONIZATION_2026-11-28.md.
+
+Keine Factory-/Port-/Transfer-Entwicklung in diesem Arbeitspaket. Aktueller Quellstand vor Implementierung erforderlich; keine Rekonstruktion. Abnahme der neuen UI getrennt von wissenschaftlicher Validierung der Metriken.
