@@ -34,3 +34,6 @@ Each accepted method supplies executable implementation, version, schema, units,
 
 ## Operativer Nachtrag 30.11.2026
 Siehe [aktuelle Übergabe und V7-UI-Vertrag](../ANDY_OBSERVER20_OPERATIVE_HANDOFF_20261130.md). OBS-01–06 und RES-01–07 sind dort abgestimmt. RES-01 Dynamic Resource Prediction kann mit synthetischen Testfällen unabhängig vom Software-Release beginnen. Noch kein empirischer Blindtest, keine Methodenabnahme und kein realer Research Export. DeepSeek wie Fable/Astra nur Entwicklungsfälle; Holdout nach Root/Lineage, Prefix-only. V7 enthält bekannte Originaldaten und Simulationen, kein Forschungs-Export. Keine produktiven APP-Patches aus dem Research-Thread.
+
+## Recovery und Intervention — 30.11.2026
+Siehe [Doctor/Recovery-Vertrag](../ANDY_DOCTOR_RECOVERY01_HANDOFF.md). RES-01/02 berücksichtigen technische Störungen und tatsächlich eingetretene Interventionen als getrennte Ereignisse; keine Modell-Agency-Abwertung für Infrastrukturabbruch. Vorher/Nachher ist kein Kausalitätsnachweis. Recovery als dimensionsübergreifende Perspektive, nicht universeller Score. Prefix-only auch für Doctor-Interventionen; Root/Lineage-Split umfasst deren Fortsetzungen. Der bekannte erste Doctor-Fall ist Entwicklung, kein Blindtest.
