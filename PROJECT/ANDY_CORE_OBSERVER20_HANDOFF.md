@@ -52,3 +52,6 @@ Vor Observer nun ausdrücklich kumulatives source-only Release und produktive Ma
 
 ## Operative Übergabe 30.11.2026
 Die [operative Übergabe mit V7-Zielbild und OBS/RES-Roadmap](ANDY_OBSERVER20_OPERATIVE_HANDOFF_20261130.md) ist der aktuelle Einstieg für neue Threads. Sie präzisiert die Reihenfolge und UI-Abnahme; die Schnittstellen oben bleiben verbindlich. REPLAY-ERROR02/02A ist im Mac-Replay installiert und der Arena-Detailklick vom Nutzer bestätigt. Noch keine produktive Observer-Implementierung oder Windows-Abnahme.
+
+## Nachtrag — gemeinsamer Checkpoint für Observer und Doctor
+[Doctor / Recovery-Vertrag](ANDY_DOCTOR_RECOVERY01_HANDOFF.md): CORE-CHECKPOINT01 ist dasselbe Paket wie OBS-01; keine getrennte Zustandsarchitektur. Interventionen sind versionierte, separat freigegebene Forschungsartefakte mit Lineage und Wertungsentscheidung; keine Game-State-Mutation durch Observer. Technische Störung, offene API-Usage und Modellverhalten trennen. Lesende CORE-RECOVERY01-Diagnose vor Release; vollständiger Doctor erst nach gemeinsamem Checkpoint.
