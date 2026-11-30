@@ -39,3 +39,15 @@ Software-Thread stellt Datenverträge und Checkpoints bereit, Research-Thread en
 4. MO-07 + MO-08: Technik hinter belastbarer, plattformübergreifender Forschung.
 5. MO-09: Übergang zu Observer 2.0.
 Vor Veröffentlichung Zahlen gegen Originale prüfen, Screenshots bereinigen, Logos auf korrekte Zuordnung prüfen, offene Abnahmen kenntlich machen. Keine Aussage, dass der neue Code bereits in beiden Installationen läuft.
+
+## Nachtrag 30.11.2026 — nach MO-01
+### MO-10 · Ein Modell, nicht drei: Wenn bessere Protokolle neue Teilnehmer erzeugen
+Beobachtung: Claude Sonnet 5.5 erschien zweimal in Settings, dreimal in Cards und mehrfach im Leaderboard. Auch Gemini 3.8 Flash, Mistral Large 4, Kimi K3.1 Pro, Grok 4.7 und GLM-5.3 zeigten getrennte historische und neuere Evidenzgruppen. Frage: Warum ändert sich die Teilnehmeridentität, wenn nur die Protokollierung besser wird? Entwicklung: CORE-IDENTITY01 löst eindeutige Modell-/API-Routen zentral auf; Qualität der Evidenz bleibt Eigenschaft der Beobachtung. Produktiver Audit: 59→52 Cards, 45→39 Leaderboard, 149 Partien / 298 Teilnahmen / 9.164 Entscheidungen unverändert; 0 unaufgelöste Teilnahmen; sechs Gruppenzusammenführungen. Siebter Card-Unterschied nur rechnerisch erklärt. Keine Gleichsetzung gleichnamiger Modelle verschiedener Provider oder nachträgliche historische Bestätigung. Story ist zugleich Korrektur einer Grenze der vorherigen Re-Architektur. Siehe [technisches Abnahmeprotokoll](ANDY_CORE_IDENTITY01_ABNAHME_20261130.md).
+
+### MO-11 · Funktion vor Kosmetik
+IDENTITY-UI01 sollte Logos und Provider in Auswahllisten integrieren; produktiv fielen Modellauswahl, Replay und Settings aus, obwohl Testkopien bestanden hatten. Gezielter Rollback UI01A bewahrte die gelungenen Cards einschließlich g-Signature am Ende der Full Card. UI02 beließ native Auswahl und ergänzte nur eine Vorschau nach Auswahl; Nutzer bestätigte Funktion nach Prüfung von Dateihash und laufender Instanz. Learning: reale Browser-Abnahme je isolierter Änderung, simulierte Tests nicht als vollständiger UI-Nachweis. Exakte Fehlerursache nicht abschließend belegt.
+
+### MO-12 · Von Forschungsevidenz zu einer redaktionellen Marke
+Anforderung aus Marketing: brauchbare Bilder für Instagram und YouTube. API-Prüfzusätze in großen Modellnamen, uneinheitliche Schreibweise DeepSeek/Deepseek, falsche Providerlogos und prominent platziertes K4-Profil stören. Lösung: Anzeigename getrennt von unveränderlicher Originalkennung, Hersteller-Auswahlliste und separate Herstellerpflege, Produkt- und Providerrolle bewusst zuweisen, g-Signature nur als Messprofil im Detail, Original-ANDY-Logo im Header. Ein erfolgreicher aktueller API-Test darf historische Lücken nicht überschreiben. Noch offene Logo-/Spezialansichten und Marketing-Freigabe nicht als erledigt darstellen.
+
+Redaktionell MO-10 direkt mit MO-01 verbinden: Markenidentität hat die tiefer liegende CORE-Identitätsfrage sichtbar gemacht. MO-11 als ehrliche Entwicklungsgeschichte, MO-12 als Übergang zu Journal/Broadcast. Technisches Protokoll enthält vollständigen Status und offene Punkte; vor Veröffentlichung Originale und Bildrechte prüfen.
