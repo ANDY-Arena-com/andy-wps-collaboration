@@ -1,5 +1,7 @@
 # ANDY – START HIER (für neue Threads und beteiligte KI-Systeme)
 
+> **Observer-Update 30.11.2026 (V703A):** [ANDY Research Machine — Ist-Stand V701–V703A, Economy02, Autosave und offene Grenzen](ANDY_OBSERVER_V703A_RESEARCH_MACHINE_HANDOFF_20261130.md). V702E am Mac praktisch demonstriert; V703A ausgeliefert, lokale Speicherabnahme offen. Aktueller Pilot mit Browser-Tab/iframe-Brücke, drei KI-Observern und separatem lokalen Call-Journal; native Route, vollständiger CORE-Vertrag, Abruf/Transfer und Doctor bleiben separate Arbeitspakete. Dieser Ist-Stand ersetzt widersprechende frühere Aussagen über noch nicht begonnene Observer-Implementierung, nicht die fachlichen Zielverträge.
+
 **Stand:** 15.11.2026 · **Status:** gemeinsames Kurzbriefing; Masterplan hat Vorrang
 
 > **Aktueller App-Betriebsstand (15.11.2026):** [SYNC-05 / gemeinsamer Code und Drei-Instanzen-Betrieb V0.2](ANDY_SYNC05_RELEASE_AND_OPERATING_MODEL_v0.2.md). STUDIO (8080) und SANDBOX (8082) starten laut Projektleitung nach gestuftem Rollout. 252 manifestierte Kandidatendateien, 546 bestandene Tests, 44 identische Altfehler, 1 Skip; keine beobachtete neue Regression, absolutes Testgate weiterhin rot. VS-Code-Start mit expliziter Rolle/ID. Produktiver gemeinsamer Hashnachweis und vollständige Funktionsabnahme offen; kein formaler Git-Code-Release nachgewiesen. Nächster fachlicher Schritt **RESULT-SEMANTICS-02**, danach **FACTORY-01** (8083), Archivimport, Queue, Autoplay und Wiederanlauf. V0.2 aktualisiert den Betriebsstand älterer Übergaben; Masterplan bleibt übergeordnet.
