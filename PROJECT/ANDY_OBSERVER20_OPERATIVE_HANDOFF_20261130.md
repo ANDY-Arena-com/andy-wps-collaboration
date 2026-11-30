@@ -1,4 +1,6 @@
 # ANDY Observer 2.0 — operative Übergabe, 30.11.2026
+
+> **Observer-Update 30.11.2026 (V703A):** [ANDY Research Machine — Ist-Stand V701–V703A, Economy02, Autosave und offene Grenzen](ANDY_OBSERVER_V703A_RESEARCH_MACHINE_HANDOFF_20261130.md). V702E am Mac praktisch demonstriert; V703A ausgeliefert, lokale Speicherabnahme offen. Aktueller Pilot mit Browser-Tab/iframe-Brücke, drei KI-Observern und separatem lokalen Call-Journal; native Route, vollständiger CORE-Vertrag, Abruf/Transfer und Doctor bleiben separate Arbeitspakete. Dieser Ist-Stand ersetzt widersprechende frühere Aussagen über noch nicht begonnene Observer-Implementierung, nicht die fachlichen Zielverträge.
 Gültiger Einstieg für einen neuen Software- oder Observer-Research-Thread. Ergänzt die bisherigen Dokumente, ersetzt widersprechende alte Reihenfolgen und Demo-Annahmen, nicht die fachlichen Schnittstellenverträge.
 
 ## 1. Referenzen und aktueller Stand
