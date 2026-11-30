@@ -47,3 +47,6 @@ A) Software zuerst aktuelle reale Mac-Quellinventur und Release/Windows/Transfer
 
 ## 8. Übergabestatus
 Dieses Dokument entstand aus dem Software-Thread, der Nutzerübergabe aus dem früheren Observer-Thread und direkter V7-HTML-Inspektion. Es ist eine Koordination/Übergabe, kein implementiertes OBS-Paket und kein RES-01-Ergebnis. Keine Rohdaten, HTML mit Originalprotokollen, privaten Screenshots oder Secrets veröffentlicht. Neue Thread-Starts sollen dieses Dokument plus Original-V7 und jeweils benötigte aktuelle lokale Quell-/Exportartefakte erhalten. Kein weiterer Grundsatzentwurf nötig.
+
+## Nachtrag — Doctor / Recovery vor Observer
+[ANDY Doctor Mode und CORE-RECOVERY01](ANDY_DOCTOR_RECOVERY01_HANDOFF.md) ergänzt und präzisiert die Reihenfolge: Fallbezogene lesende Sicherung und Diagnose vor RELEASE01; danach gemeinsamer CORE-CHECKPOINT01 (= OBS-01), DOCTOR01 parallel OBS-02/03, dann V7 Workspace mit Interventionsmarkern. Kein separater CORE. Observer bleibt beobachtend; Intervention nur durch menschlich freigegebenen Doctor. Originale, Wertung und Kausalitätsgrenzen siehe Doctor-Vertrag. Keine neue produktive Implementierung oder bestätigte Störungsursache.
