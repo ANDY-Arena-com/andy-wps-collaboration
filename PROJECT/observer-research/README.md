@@ -31,3 +31,6 @@ Read-only derivative of CORE evidence, distinct from production transfer ZIP, no
 
 ## Method handoff
 Each accepted method supplies executable implementation, version, schema, units, inputs available at X, assumptions, unknown-value behavior, synthetic/reference tests, frozen parameters, uncertainty/coverage, and validation report with baseline comparison. Output includes immutable evidence/ checkpoint reference, method/schema version, structured result and horizon. No API calls for deterministic method or rendering. Shared CORE adapters supply state and persist Assessments/Validations later; method remains independent of UI. Existing CORE authoritative for game/replay identity, usage and costs. Preserve original research evidence and no duplicate cost or model registry.
+
+## Operativer Nachtrag 30.11.2026
+Siehe [aktuelle Übergabe und V7-UI-Vertrag](../ANDY_OBSERVER20_OPERATIVE_HANDOFF_20261130.md). OBS-01–06 und RES-01–07 sind dort abgestimmt. RES-01 Dynamic Resource Prediction kann mit synthetischen Testfällen unabhängig vom Software-Release beginnen. Noch kein empirischer Blindtest, keine Methodenabnahme und kein realer Research Export. DeepSeek wie Fable/Astra nur Entwicklungsfälle; Holdout nach Root/Lineage, Prefix-only. V7 enthält bekannte Originaldaten und Simulationen, kein Forschungs-Export. Keine produktiven APP-Patches aus dem Research-Thread.
