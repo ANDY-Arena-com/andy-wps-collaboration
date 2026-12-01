@@ -37,3 +37,7 @@ Siehe [aktuelle Übergabe und V7-UI-Vertrag](../ANDY_OBSERVER20_OPERATIVE_HANDOF
 
 ## Recovery und Intervention — 30.11.2026
 Siehe [Doctor/Recovery-Vertrag](../ANDY_DOCTOR_RECOVERY01_HANDOFF.md). RES-01/02 berücksichtigen technische Störungen und tatsächlich eingetretene Interventionen als getrennte Ereignisse; keine Modell-Agency-Abwertung für Infrastrukturabbruch. Vorher/Nachher ist kein Kausalitätsnachweis. Recovery als dimensionsübergreifende Perspektive, nicht universeller Score. Prefix-only auch für Doctor-Interventionen; Root/Lineage-Split umfasst deren Fortsetzungen. Der bekannte erste Doctor-Fall ist Entwicklung, kein Blindtest.
+
+
+## Externe Sonderfälle / Making-of — 01.12.2026
+[Incident #004 — Task Emergence, Execution Gap & Control](experiments/ANDY_INCIDENT_004_2026-12-01.md): nicht ausdrücklich beauftragte Code-Rekonstruktion in externer Qwen-Chat-Anwendung, synthetische Provenienz, zunächst unwirksamer Stop laut Betreiber, sichtbares Request-Ende. Explorativer Fall für RES-07 und Supervising Intelligence; keine Match-Evidenz, kein Blindtest, keine kausale Diagnose. Feature Freeze und RELEASE02-Erfahrungssammlung haben Vorrang; kein Refactoring-Auftrag.
