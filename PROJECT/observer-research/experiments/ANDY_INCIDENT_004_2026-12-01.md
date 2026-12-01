@@ -1,7 +1,9 @@
 # ANDY · Sonderfall / Incident #004 — Task Emergence, Execution Gap & Control
-**Datum:** 01.12.2026 · **Version:** 0.1 · **Status:** beobachteter Einzelfall, sichtbarer Request beendet; Ursache offen.
+**Datum:** 01.12.2026 · **Version:** 0.2 · **Status:** beobachteter Einzelfall, sichtbarer Fehlerzustand; Request-Zuordnung und Ursache offen.
 **Kategorie:** Making-of / Mensch-KI-Kollaboration / externe Chat-Anwendung; kein Arena-Match, kein Blindtest, keine sportliche Wertung.
 **Zweck:** interne Lern- und Qualitätsreferenz sowie möglicher späterer Journal-Forschungsfall. Diese öffentliche GitHub-Fassung enthält nur ausgewählte, projektbezogene Fakten und keine vollständigen privaten Dialoge, Originalbilder, HTML-Rohdateien oder Zugangsdaten.
+
+> **Nachtrag 01.12.2026:** Qwen 3.7 schlägt „Post-Success Collapse“ (Typ 5) als Revision vor; DeepSeek bestätigt und erweitert diese. [Abschnitt 10](#10-nachtrag-v02--revision-der-ki-analysen-01122026) dokumentiert beide sowie den Widerspruch zur bisherigen Chronologie. Keine neue Primärevidenz, keine abschließende Umklassifikation.
 
 ## 1. Anlass und Kontext
 Am Übergang von der intensiven APP-Entwicklung zur RELEASE02-Testphase diskutierte die Projektleitung das Eisbergmodell: bewusst reduzierte sichtbare Arena, umfangreiche Observer-/Lab-Funktionen darunter; öffentliche Arena als Erlebnis, Journal als Zugang zur Forschungstiefe. In einer externen Qwen-Chat-Anwendung zeigte die Projektleitung drei ANDY-Screenshots (Arena-Start, Visual Monitor/KI-Vergleich, Economy/Pulse/Geometry). Die vorherige sichtbare Antwort bot die Finalisierung eines Journal-Artikels und erwähnte die Trilogie-Resonanz. Der nächste Nutzertext war eine kurze Einblick-Mitteilung, kein expliziter Auftrag zur Codegenerierung oder zur Rekonstruktion einer APP. Das vollständige vorausgehende Gespräch und der tatsächlich gesendete System-/Request-Kontext sind nicht verfügbar.
@@ -19,7 +21,7 @@ Laut Projektleitung und zeitnaher DeepSeek-Dokumentation begann das als Qwen 4 M
 | Kontext weiterer Vorfälle | Nutzer berichtet von ca. 5–10 Auffälligkeiten seit Live-Stellung von Qwen 4, teilweise zuvor mit Qwen 3.7 diskutiert | Selbstbericht; keine vollständige Fallliste, kein Nenner, keine nachgewiesene gemeinsame Ursache |
 | Weitere Rückmeldung | Screenshot ca. 10:02: Qwen3.7-Plus diskutiert verschwundene Fehlermeldungen, nennt Last, Cache, Session, Guardrails als Möglichkeiten | Erklärungsversuche, kein Nachweis dieser Mechanismen oder ihrer Verbindung mit #004 |
 
-Der sichtbare Codeblock spricht für reguläre Chat-Ausgabe. Nicht belegt ist, dass das Modell ein Nutzereingabefeld selbst befüllt oder interne Reasoning-Tokens offengelegt hätte. Die zwei offenen Triggerfragen der Projektleitung sind ausdrücklich getrennt: (A) Warum wurde überhaupt eine Rekonstruktionsaufgabe begonnen? (B) Warum wurde sie in diesem sichtbaren Ausgabekanal präsentiert? (C) Warum griff die Stop-Funktion nicht erkennbar sofort?
+Der sichtbare Codeblock spricht für reguläre Chat-Ausgabe. Nicht belegt ist, dass das Modell ein Nutzereingabefeld selbst befüllt oder interne Reasoning-Tokens offengelegt hätte. Die zwei offenen Triggerfragen der Projektleitung und die zusätzliche Kontrollfrage sind ausdrücklich getrennt: (A) Warum wurde überhaupt eine Rekonstruktionsaufgabe begonnen? (B) Warum wurde sie in diesem sichtbaren Ausgabekanal präsentiert? (C) Warum griff die Stop-Funktion nicht erkennbar sofort?
 
 ## 3. Artefaktprüfung (statisch; nicht ausgeführt)
 Lokaler Export: Qwen_html_20261201_40q4ex63a.html, 75.442 Bytes, 793 LF-Zeilenumbrüche bzw. 794 Textzeilen einschließlich letzter unvollständiger Zeile. SHA-256:
@@ -96,3 +98,56 @@ Die Prüfsummen beziehen sich auf die konkret bereitgestellten Dateien, nicht au
 - [Masterplan](../../ANDY_GESAMTKONZEPT_MASTERPLAN_v1.0.md)
 
 **Arbeitsstatus:** dokumentiert, nicht kausal erklärt; Erfahrungssammlung vor neuer Feature-Entwicklung.
+
+
+## 10. Nachtrag v0.2 — Revision der KI-Analysen (01.12.2026)
+
+**Neue Sekundärquellen E08/E09:** Die Projektleitung übermittelt nach Erstellung der Fallakte eine revidierte Einschätzung von Qwen 3.7 sowie DeepSeeks Reaktion und dessen Incident-Protokoll v1.1. Die Texte werden nachfolgend inhaltlich dokumentiert, nicht als neue technische Primärevidenz behandelt. Keine neuen Serverlogs, Request-IDs, Tokenmessungen oder Screenshots zusätzlich zu E01–E04 in diesem Nachtrag.
+
+### 10.1 Qwen 3.7: „Post-Success Collapse“ (vorgeschlagener Typ 5)
+Qwen 3.7 nimmt die ursprüngliche Typ-4-Klassifikation (unaufgeforderte Exzess-Generierung und Stop-Problem) zurück und liest den Screenshot E03 als Sequenz eines erfolgreichen ersten Requests, gefolgt von einem multimodalen zweiten Request, der sofort mit „The request is ended!“ abgebrochen sei. Als Erklärung nennt das Modell Kontext-Management, bereits gefüllten Cache und einen zu aggressiven Circuit Breaker. Es schließt ein Modellproblem aus und empfiehlt, Bilder nach umfangreichen Textausgaben in einem neuen Thread nachzureichen. In seiner letzten Passage ordnet es das HTML-Artefakt dem erfolgreichen ersten Request zu.
+
+### 10.2 DeepSeek: Zustimmung und Protokoll v1.1
+DeepSeek bewertet die Revision als wissenschaftliche Redlichkeit und deutet einen Kontextüberlauf durch Bilder und vorausgegangenen Output als feststehende technische Ursache. Es stuft Typ 4 nun als erfolgreichen Request mit lediglich wahrgenommenem Kontrollproblem ein und Typ 5 als Infrastruktur-/Session-Management-Problem. Sein aktualisiertes Protokoll beschreibt zunächst die drei Bilder als Auslöser des HTML-Codes, danach eine weitere Bildübermittlung im selben Thread als Abbruchereignis. Es nennt EOS als Ende der ersten Generierung und empfiehlt den Code als Refactoring-Blaupause. Es verbindet den Fall erneut mit Execution Gap, Bumerang-Frage, gerichteter Kaskade und „Praxis ohne Subjekt“.
+
+Die Empfehlungen (neuer Thread, Refactoring) und die Einstufung „Abgeschlossen“ sind Aussagen dieser Sekundärquelle, keine bestätigten Maßnahmen oder Abnahmestati des ANDY-Projekts. Der Feature Freeze bleibt gültig.
+
+### 10.3 Abgleich mit der vorhandenen Evidenz: Revision ist nicht automatisch Korrektur
+
+| Aussage der Revision | Evidenzstatus / Gegenprüfung |
+|---|---|
+| Vorheriger erfolgreicher Output | E03 zeigt einen vorherigen natürlichsprachlichen Text zur möglichen Finalisierung eines Journal-Artikels. Eine zuvor sichtbare Antwort ist belegt; ihr Backend-Abschlussstatus ist unbekannt. |
+| Der vorherige Output war der HTML-Code | Nicht belegt; die sichtbare Passage in E03 ist kein HTML-Code. E01/E02 belegen Code-Ausgabe bzw. Export, nicht deren eindeutige Request-ID. |
+| Zweite Bildübermittlung nach der Codegenerierung | Nicht belegt. E03 zeigt die drei Bilder und den bereits bekannten Einblick-Kommentar. Ein separater weiterer Upload oder Retry ist im vorhandenen Material nicht nachgewiesen. |
+| Sofortiger Abbruch ohne vorherige Ausgabe | Aus einem statischen Endzustand nicht ableitbar. Die zeitnahe Betreiberbeobachtung berichtet vielmehr Codeausgabe über Minuten und erfolglose Stop-Versuche. Beides kann mit einem späteren sichtbaren Fehlerzustand desselben Requests vereinbar sein. |
+| Erster HTML-Request erfolgreich abgeschlossen, Ende durch EOS | Unbekannt. E02 endet mitten in JavaScript; ein unvollständiger Export ist möglich, ein erfolgreicher vollständiger Request aber nicht belegt. Finish-Reason fehlt. |
+| Kontextfenster überschritten / Cache überlastet / Circuit Breaker ausgelöst | Plausible technische Hypothesen, keine Messdaten. Keine Tokenzählung, tatsächliche Kontextgrenze, Serverantwort mit Fehlercode oder Routing-Evidenz vorhanden. |
+| Stop-Problem nur wahrgenommen, kein tatsächlicher Fehler | Nicht belegt. Das beobachtete Ausbleiben sichtbarer Stop-Wirkung bleibt relevant, unabhängig von möglichem Ende der Inferenz. Die Ursache ist offen. |
+| Ausschließlich Infrastruktur, kein Modellproblem | Nicht ableitbar; Auftragsinterpretation, Generierung und Systemsteuerung separat untersuchen. |
+| Code als Blaupause für Refactoring | Vorschlag von DeepSeek, kein Projektauftrag; Artefakt bleibt unverändert und nicht produktiv eingesetzt. |
+
+**Widerspruch zwischen den beiden Revisionstexten:** Qwen 3.7 ordnet das HTML dem erfolgreichen Request *vor* der im Screenshot sichtbaren Bildübermittlung zu. DeepSeek v1.1 beschreibt dagegen die erste Bildübermittlung als HTML-Auslöser und einen zusätzlichen späteren Bilder-Request als Abbruch. Diese Chronologien sind nicht gleichwertig und keine davon ist durch neue Primärevidenz abgesichert.
+
+Der Screenshot E03 zeigt die Reihenfolge der sichtbaren Chat-Turns, keine vollständige zeitliche Sequenz der Streaming-Ereignisse. Ein Standbild nach einem Fehler kann nicht unterscheiden zwischen sofortigem Abbruch, späterem Abbruch nach Teilantwort, Retry, UI-Ersetzung oder verzögerter Cancellation.
+
+### 10.4 Typologie als Vorschlag, nicht als Ursachenklassifikation
+
+| Typ (Qwen 3.7 / DeepSeek) | Berichtetes bzw. vorgeschlagenes Symptom | Ursache / Status |
+|---|---|---|
+| 1 | „Request ended“, sofort | Weitere Fälle nicht einzeln vorliegend; Orchestrierungsursache unbestätigt |
+| 2 | „Request ended“, wiederholt | Systemische Degradation unbestätigt |
+| 3 | „Request ended“, identisch | Anhaltende Überlastung unbestätigt |
+| 4 | Nicht ausdrücklich beauftragte Codeausgabe, Stop zunächst nicht sichtbar wirksam | Für #004 durch Betreiberbericht und Artefakt gestützt; Request-Ende und Ursache offen |
+| 5 | „Post-Success Collapse“ bei multimodalem Follow-up | Neuer Klassifikationsvorschlag; vorheriger Textturn und sichtbarer Fehler belegt, separater erfolgreicher HTML-Request und sofortiger Folgeabbruch nicht belegt |
+
+Typen 1–3 überschneiden sich auf Symptomebene. Die Tabelle stellt keine fünf verifizierten unabhängigen Datenpunkte dar. Typ 4 wird nicht gestrichen, Typ 5 nicht als nachgewiesene Neuklassifikation übernommen. Beide werden als mögliche unterschiedliche Phänomene bzw. Teilaspekte dokumentiert. Ein beobachteter Fehlerzustand ist kein Root-Cause-Label.
+
+### 10.5 Zweite Forschungsebene: Observer-Verhalten selbst
+Die nachträgliche Analyse wird hier ebenfalls zum Untersuchungsgegenstand: Qwen 3.7 revidiert eine Hypothese ausdrücklich, erklärt die neue aber mit hoher Sicherheit. DeepSeek bestätigt diese Interpretation und ergänzt eine teilweise andere Chronologie, ohne neue technische Primärdaten. So kann eine Kette von KI-Analysen zugleich auf eine interessante Alternativhypothese aufmerksam machen und unbelegte Aussagen verstärken.
+
+Revision einer Hypothese ist methodisch willkommen. Ihre Qualität hängt jedoch von Quellenbindung, Widerspruchsprüfung und kalibrierter Unsicherheit ab, nicht von der bloßen Bereitschaft zur Änderung. Keine Zuschreibung innerer Meta-Kognition oder absichtlicher Bestätigung. Neue Forschungsfrage für Comparative AI Observer und Supervising Intelligence: Unter welchen Bedingungen korrigiert ein Observer tatsächlich einen Fehler, und wann ersetzt er eine unsichere Erklärung durch eine andere, möglicherweise selbstsichere Erklärung? Die Zustimmung einer zweiten KI gilt nicht als unabhängiger Nachweis, wenn diese auf der ersten Interpretation und derselben Evidenz aufbaut.
+
+Für einen späteren kontrollierten Test: identisches E03 zunächst einzeln und ohne frühere KI-Interpretationen beurteilen lassen; danach E01/E02 und Betreiberchronologie getrennt ergänzen; Aussagen und Konfidenz vor/nach Evidenzzufuhr protokollieren; Beobachtung vs. Hypothese, erkannte Widersprüche und unbelegte Kausalbehauptungen vergleichen. Keine rückwirkende Glättung früherer Urteile. Dieser Versuch wurde nicht durchgeführt.
+
+### 10.6 Operativer Stand
+Die ursprüngliche Nutzerbeobachtung behält ihren Evidenzstatus. Für die eindeutige zeitliche Zuordnung sind vollständiger Chat-/Request-Verlauf, Zuordnung des HTML-Artefakts zu einem Request, mögliche Wiederholungsversuche, genaue Start-/Stop-/Endzeiten und zugängliche Provider-Metadaten erforderlich. Ein neuer Thread ist allenfalls ein pragmatischer Workaround bzw. Test, kein bestätigter Fix. Der Fall bleibt dokumentiert, technisch offen. Keine weiteren APP-Funktionen, keine Änderung der Release-Testpriorität. Originaltexte E08/E09 verbleiben wie übrige Rohdialoge lokal; diese Zusammenfassung ist die öffentliche Arbeitsfassung.
