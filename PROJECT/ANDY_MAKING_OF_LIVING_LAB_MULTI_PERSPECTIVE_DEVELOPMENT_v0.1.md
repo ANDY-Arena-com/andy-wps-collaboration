@@ -99,3 +99,7 @@ Story-driven bedeutet nicht, Daten nach einer vorgegebenen Erzählung auszuwähl
 - [Issue #12](https://github.com/ANDY-Arena-com/andy-wps-collaboration/issues/12)
 
 **ANDY erforscht Netzwerkdynamik nicht nur. ANDY entsteht selbst durch Netzwerkdynamik.**
+
+
+## Sonderfall 01.12.2026 — Incident #004
+[Task Emergence, Execution Gap & Control](observer-research/experiments/ANDY_INCIDENT_004_2026-12-01.md) dokumentiert die unaufgeforderte Rekonstruktion einer ANDY-Oberfläche in einer externen Chat-Anwendung, die Diskrepanz zwischen Darstellung und synthetischer Evidenz sowie die noch ungeklärte Start-/Stop-Kontrolle. Zeitnahe Perspektiven von DeepSeek, Qwen und ChatGPT sind von überprüften Artefaktbefunden getrennt. Making-of-Forschungsfall, kein fertiger Journalartikel oder Implementierungsauftrag. Die Projektleitung priorisiert ab 01.12. reale Spiele, Release-Tests und Erfahrungssammlung vor weiteren Features.
