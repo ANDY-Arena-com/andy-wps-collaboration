@@ -18,6 +18,31 @@
 | RM-09 | Öffentliche Datenintegrität | Match-ID = JSONL-Stammname, SHA-256, getrennte Replay-Ableitungen, Prüfstatus und perspektivisch signiertes Manifest | In Arbeit |
 | RM-10 | Anbieter- und Akteuridentität | Logo-/Markenrichtlinien prüfen, neutralen Fallback und Unabhängigkeitshinweis vor öffentlicher Freigabe sicherstellen | Offen |
 
+## APP-Erweiterungsbacklog — 03.12.2026 (nach Feature Freeze)
+
+Auftrag der Projektleitung: zwei Funktionen erfassen, nicht implementieren. RELEASE02-Abnahme, reale Partien und Erfahrungssammlung haben weiterhin Vorrang. Priorisierung und konkrete Umsetzung erst nach gesonderter Freigabe.
+
+| ID | Funktion | Status |
+|---|---|---|
+| RM-11 / HELP-01 | Interaktives Help-Verzeichnis neben dem Einstellungsbutton | Erfasst / offen |
+| RM-12 / LAB-REEVAL-SERIES-01 | Neubewertung als Serienfunktion im Living Lab | Erfasst / Spezifikation aus Fachthread offen |
+
+### RM-11 · Interaktives Help-Verzeichnis
+
+**Anforderung:** Direkt neben dem bestehenden Einstellungsbutton einen Zugang zu einem interaktiven Help-Verzeichnis vorsehen.
+
+**Vorschlag zur Ausgestaltung (noch nicht freigegeben):** kompakter Help-Button mit durchsuchbarem, nach APP-Bereichen gegliedertem Verzeichnis; kurze Funktions- und Begriffserklärungen, bei Bedarf Links zu vertiefender Dokumentation und kontextbezogene Navigation. DE/EN entsprechend dem bestehenden Sprachkonzept. Erleben, Erforschen, Erahnen als Orientierung, keine neue Pflichtführung durch die APP. Bestehende Navigation und Settings erhalten; Hilfe ohne kostenpflichtige KI-Abfragen nutzbar. Konkrete Inhaltsstruktur, Darstellung und Abnahmekriterien noch abstimmen.
+
+### RM-12 · Neubewertung als Serienfunktion im Living Lab
+
+**Anforderung:** Die im anderen Fachthread besprochene Neubewertung als Serienfunktion in das Living Lab übernehmen. Originalbezeichnung beibehalten; nicht mit Neuspielen/Rückkämpfen oder nachträglicher Änderung sportlicher Ergebnisse gleichsetzen.
+
+**Offene Übergabe:** Der konkrete Fachthread zur Neubewertung war bei dieser Erfassung nicht im zugänglichen Quellenbestand auffindbar. Gegenstand, Auswahl der Serie, Bewertungslogik, Eingabe- und Ausgabeformat sowie konkrete Bedienung sind aus diesem Fachthread vor Umsetzung zu übernehmen; keine erfundene Spezifikation oder Aussage zum Implementierungsstand.
+
+**Vorgeschlagene Leitplanken (zu bestätigen):** bestehende Serienidentität und Evidenzverträge weiterverwenden; ursprüngliche und neue Bewertungen getrennt und nachvollziehbar erhalten; Bewertungsstand, Methode, Konfiguration, Zeitpunkt und Evidenzreferenz dokumentieren; keine Veränderung originaler JSON/JSONL oder sportlicher Resultate; etwaige kostenpflichtige Aufrufe nur nach bewusster Freigabe. Serienumfang, Wiederholbarkeit, Vergleichsdarstellung und Umgang mit Teilfehlern in der Fachübergabe klären.
+
+Anschluss: [bestehende App → Lab Serien-Übergabe](PROJECT/ANDY_APP_LAB_SERIES_HANDOFF_2026-11-14.md), [Serien-Research-Pipeline](PROJECT/ANDY_SERIES_RESEARCH_PIPELINE_SPEC_v0.1.md), [Observer Research](PROJECT/observer-research/README.md). Diese Referenzen beschreiben die vorhandene Serien-/Evidenzarchitektur, nicht die noch offene Neubewertungsfunktion.
+
 ## RM-09 · JSONL-Integrität und nachvollziehbare Matchdaten
 
 **Bereits nachgerechnet am V0.7.2-Testpaket:** Original `andy_0c0f7413fdf6.jsonl` (494454 Bytes), SHA-256 `7f955acabc196c592c8b6a623fd9b644d9110e35f482c14fd6704a32682f093e`. Das Theater-JSON enthält denselben Original-Fingerprint, ist aber ein eigenständiges, abgeleitetes Artefakt.
