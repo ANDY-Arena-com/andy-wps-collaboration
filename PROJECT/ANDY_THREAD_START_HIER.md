@@ -1,6 +1,8 @@
 # ANDY – START HIER (für neue Threads und beteiligte KI-Systeme)
 
 
+> **Erweiterungsbacklog 03.12.2026:** [RM-11 / HELP-01 und RM-12 / LAB-REEVAL-SERIES-01](../ROADMAP.md#app-erweiterungsbacklog--03122026-nach-feature-freeze): interaktives Help-Verzeichnis neben Settings; Neubewertung als Serienfunktion im Living Lab (Fachthread-Spezifikation noch zu übernehmen). Erfasst, nicht implementiert; Feature Freeze bleibt bestehen.
+
 > **Operative Priorität 01.12.2026:** RELEASE02-Testdistribution für Windows und weiteren Mac bereitgestellt, native Abnahme läuft an. Feature Freeze: reale Spiele, Provider- und Modelltests, Observer-Autosave, Partien-/Observer-Transfer und Erfahrungssammlung; parallel Journal/Web. Nur reproduzierbare Fehler korrigieren. [Incident #004 — externer Mensch-KI-Sonderfall](observer-research/experiments/ANDY_INCIDENT_004_2026-12-01.md) dokumentiert Task Emergence, Execution Gap und Start-/Stop-Kontrolle als explorative Forschungsfragen; kein Auftrag zum Refactoring und kein Nachweis einer allgemeinen Modellschwäche. Bekannter Doctor-Fall bleibt offen und blockiert die Tests nicht.
 
 > **Observer-Update 30.11.2026 (V703A):** [ANDY Research Machine — Ist-Stand V701–V703A, Economy02, Autosave und offene Grenzen](ANDY_OBSERVER_V703A_RESEARCH_MACHINE_HANDOFF_20261130.md). V702E am Mac praktisch demonstriert; V703A ausgeliefert, lokale Speicherabnahme offen. Aktueller Pilot mit Browser-Tab/iframe-Brücke, drei KI-Observern und separatem lokalen Call-Journal; native Route, vollständiger CORE-Vertrag, Abruf/Transfer und Doctor bleiben separate Arbeitspakete. Dieser Ist-Stand ersetzt widersprechende frühere Aussagen über noch nicht begonnene Observer-Implementierung, nicht die fachlichen Zielverträge.
