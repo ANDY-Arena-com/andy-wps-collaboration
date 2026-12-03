@@ -33,6 +33,8 @@ Auftrag der Projektleitung: zwei Funktionen erfassen, nicht implementieren. RELE
 
 **Vorschlag zur Ausgestaltung (noch nicht freigegeben):** kompakter Help-Button mit durchsuchbarem, nach APP-Bereichen gegliedertem Verzeichnis; kurze Funktions- und Begriffserklärungen, bei Bedarf Links zu vertiefender Dokumentation und kontextbezogene Navigation. DE/EN entsprechend dem bestehenden Sprachkonzept. Erleben, Erforschen, Erahnen als Orientierung, keine neue Pflichtführung durch die APP. Bestehende Navigation und Settings erhalten; Hilfe ohne kostenpflichtige KI-Abfragen nutzbar. Konkrete Inhaltsstruktur, Darstellung und Abnahmekriterien noch abstimmen.
 
+**Zielbild 03.12.2026:** [HELP-01 – Funktionsgedächtnis und interaktive Orientierung V0.1](PROJECT/ANDY_HELP01_ZIELBILD_v0.1.md). Entdecken, Anwenden, Vertiefen; Wiederfinden selten genutzter Funktionen, gemeinsames Such-/Aufgaben-/A–Z-Register, verifizierte Aktionen, Guided Tours, Anbindung an alle 13 Kapitel der bestehenden Web-Dokumentation und releasebezogene Pflege. Stufen A–C, keine Implementierungsfreigabe.
+
 ### RM-12 · Neubewertung als Serienfunktion im Living Lab
 
 **Anforderung:** Die im anderen Fachthread besprochene Neubewertung als Serienfunktion in das Living Lab übernehmen. Originalbezeichnung beibehalten; nicht mit Neuspielen/Rückkämpfen oder nachträglicher Änderung sportlicher Ergebnisse gleichsetzen.
