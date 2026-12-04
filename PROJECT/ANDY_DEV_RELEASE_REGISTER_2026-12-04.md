@@ -36,3 +36,7 @@ Endabnahme: konsolidierten Sollbestand aus tatsächlich abgenommenen Änderungen
 
 ## Aktueller Stand
 HARDSTOP_CHECK01 als nächster lesender Test; HARD-STOP01/02 und Transfer-Redesign noch nicht implementiert. STOP bleibt regulärer Abschluss des laufenden Zuges; HARD STOP ist ausschließlich manuell ausgelöste Eskalation beim Warten auf dessen Abschluss, keine automatische Zeitgrenze. Konkrete technische Umsetzung nach Test. Keine neue APP-Datei oder Datenbank verändert durch dieses Register.
+
+
+## DEV01 — REPLAY-CASE-EXPORT01 (04.12.2026)
+Paket ANDY_DEV01_REPLAY_CASE_EXPORT01.zip, 31979 Bytes, SHA256 1e51691f6eea64f22e505cef72586e82867410bd2b8096e517a3e8d52a76cb67, ZIP CRC OK. Basis DEV-BASE01 + ARCHIVE-PORTABILITY01. Neue Datei andy/application/adapters/andy_replay_case_export.py SHA256 eb6329e595f04b238a87a5e00e38ac6d5eee3b3e8f184a0c81a1b195b5401ca5; geändert andy/features/replay/views/andy_replay_ui.py vorher 185a7df87ec6ecf122c06fd25d7c94ec317a5fa718a29baf2c8b57bda5ac359f, nachher 08710d61658d17442dc6bc644fca81cb6b38b0bb4c1a37cb4600eb82692120ba. Keine Migrationen oder Löschungen. Sieben synthetische Exporttests bestanden laut Paketmanifest, native UI-/Installationsabnahme offen. Nur selektiver Replay-Diagnoseexport, keine Kompatibilität zum alten Importer, kein Hard Stop enthalten. Projektleitung meldet weiterhin fehlenden Hard-Kill-Button im STOP-Wartezustand; HARD-STOP01/02 bleiben offen und sind als nächstes zu bearbeiten. Keine Installationsbestätigung für DEV01 auf einer der vier Instanzen.
