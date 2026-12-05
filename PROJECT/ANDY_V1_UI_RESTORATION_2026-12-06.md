@@ -36,6 +36,14 @@ Status 2026-12-06: open acceptance checklist, not implemented. Architecture work
 - R02: retain model match history and rule profile filters introduced in R08/R10; historical 1:1 remains default, no silent pooling of rating cohorts.
 - R03: preserve intentional external-tab controls and in-app navigation; test in both contexts.
 
+## Live match information and match identification
+
+- I01: add an information (i) button to the live Arena header, consistent with Replay. Use the same shared read-only match information component for live and replay; expose the actual effective match configuration, including both actors' settings, budgets, output caps, awareness, strategies, rule version, Go:Chess ratio and other recorded match parameters. Do not display current defaults as historical facts. Do not pause or interrupt the running game; no secrets or API keys in the dialog.
+- I02: make weight classes and Go:Chess ratio readily recognizable in live/replay/Observer context, not only inside detail dialogs. Use concise consistent labels such as Go:Chess 2:1, with historical unknowns explicitly marked. For asymmetric budgets, retain each actor's weight class rather than invent a shared class.
+- I03: add weight-class display and filtering to Replay and other relevant match listings; expose Go:Chess display and filtering alongside it. Use existing common classification and rule-profile adapters, preserve existing column-header sorting and pagination, and apply filters to the full result set before pagination.
+- I04: retain profile/weight information in Cards, model match history, Ratings, Data & Stats and Living-Lab where applicable. Series/Factory retain configured profiles. No new classification formula or duplicated data store.
+- I05: include these changes in the priority-one UI acceptance on MAC1, then synchronize MAC2 and Windows. After this bounded UI round, return to the planned physical data separation and architecture work; no additional research or redesign cycle.
+
 ## Acceptance and working method
 1. Compare actual current MAC1 source/UI with known good versions rather than assume every regression originated in R10 (Observer scroll behavior changed earlier).
 2. Fix layout and UI delivery only. No further engine, data-schema, rating-formula, cache or guard changes; do not alter original evidence. No paid API matches needed for layout checks.
