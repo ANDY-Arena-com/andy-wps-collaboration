@@ -29,6 +29,20 @@ The candidate uses existing x_go_moves and records the ruleset version and round
 
 The existing 1:1 flow is the compatibility reference. Ratings currently assume 1:1 in parts of their calculation; merely exposing the UI parameter would therefore be insufficient. Separate rating profiles by ratio are proposed, subject to scientific validation. Model cards and statistics must expose the configuration and distinguish comparable denominators. Rule version and ratio must survive export and import. Historical proof compatibility must be established through replay equivalence rather than blindly adding new engine hashes.
 
+### Foundational research hypothesis and mandatory architectural invariant
+
+From the inception of ANDY, a central research hypothesis has been that increasing the number of Go moves relative to chess moves (2:1 and above) can produce substantial, potentially nonlinear shifts in strategic behavior, functional intelligence, error patterns and resource consumption across both game layers. The ratio is therefore an independent experimental variable, not merely a UI preference or a later optional feature. The hypothesis is not established by a single game; its causal and comparative evaluation is deferred until controlled experiments are needed.
+
+Architecture acceptance requirements:
+
+- Preserve 1:1 as the historical reference and default; support higher positive integer Go:Chess ratios through a common engine schedule, with alternating Go actors. No module may derive action order from a hard-coded 1:1 assumption.
+- Persist the configured ratio and ruleset identity for the entire match, including resume, refund, replay, observer evidence, workspace copies and transfer. Keep actual executed Chess and Go moves, API attempts and event indices distinct from scheduled action slots; early termination and closed game layers may change the realized ratio.
+- Make the ratio available as a first-class comparison and filtering dimension in Ratings, Model Cards, model match history, Data & Stats, Living-Lab, series and Factory. Do not silently pool non-comparable rule profiles into a single rating population. Preserve raw evidence, including unexpected model failures, rather than automatically adapting prompts to suppress them.
+- Use the existing data and application contracts wherever possible; avoid new parallel persistence systems or fixed ratio-specific implementations. New workspace and public-release architecture must preserve these capabilities.
+- Complete R10 integration and offline compatibility checks before continuing physical data separation. Architecture acceptance does not require more paid API matches, a research campaign, or proof of the hypothesis now.
+
+A first interactive 2:1 sandbox match was reported on 2026-12-05. It provides preliminary feasibility evidence and a motivating observation of unexpected chess errors, not causal proof. Full R10b native test output and downstream R10c/transfer acceptance remain outstanding.
+
 ### Making-of / test lessons
 
 - The initial native closed-chess test used a position with kings and a bishop, which was already drawn for insufficient material. Correcting the test to capture a rook (not changing the engine) led to all 32 R10a tests passing.
