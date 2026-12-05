@@ -50,6 +50,15 @@ A first interactive 2:1 sandbox match was reported on 2026-12-05. It provides pr
 - R10b R02 local merge mechanism is confined to the offline pilot. No production source, database, or evidence is changed. Native R10b result remains open.
 - Backend benchmark gains did not automatically translate into a faster interactive UI. Future architecture must reduce work done on ordinary view opening rather than merely optimize repeated full calculations.
 
+### R10c — rule-profile projection pilot
+
+- A common read-only rule-profile adapter carries the documented Go:Chess ratio and ruleset version; missing or contradictory metadata is visible and not assumed to be 1:1.
+- Ratings V2 no longer rejects the entire board on a mixed ratio. Independent cohorts retain the existing formula and use opponent-strength history only within the same profile. Existing historical 1:1 is the default view. Unknown profiles are retained without quality scoring.
+- The shared model-match modal exposes profile filtering; card detail displays profile participation counts (overall descriptive card statistics still pool configurations). Data & Stats and the archive browser have a profile filter. Living-Lab decision projections expose rule_profile, ruleset_version and go_moves_per_chess to the existing RFI query language, including v1.2 on the same board geometry.
+- 88 selected offline tests passed on the reconstructed R09/02B.2a code tree and in the packaged temporary-copy pilot, including 11 new rule-profile tests. Chromium verified Ratings V2 profile switching. The exported first 2:1 sandbox match was recognized as 2:1 / v1.2 by the RFI Go decision projection (46 recorded coordinate decisions including rejected moves; no new model calls).
+- R10c remains an offline pilot, not a production installer. The 19 native engine tests require the local chess dependency. Native Doctor compatibility with existing pinned proof hashes, full historical data regression, transfer, legacy ratings, observer-assessment RFI and native UI acceptance remain open. No further paid experiments are required for architecture acceptance. No research files or production code published here.
+- The prior interruption left a partial working tree; work resumed from that tree and the test suite was rerun rather than assuming it had completed.
+
 ## Next architecture steps (after R10 acceptance)
 
 1. V1-02B.2b: activate external data root; verify transfer, process handling and portable filesystem operations.
