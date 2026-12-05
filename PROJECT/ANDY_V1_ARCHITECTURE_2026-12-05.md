@@ -63,6 +63,10 @@ A first interactive 2:1 sandbox match was reported on 2026-12-05. It provides pr
 
 The first R10c native run stopped before tests: Cards index.html and Ratings V2 view differed from the reconstructed R09 baseline. The R02 pilot extends the existing temporary-copy three-way reconciliation (Arena and Replay) to these two files; HTML is not compiled as Python. Candidate source payloads and tests are byte-identical to R10c R01. The 88 offline tests passed with simulated non-overlapping edits in all four files; an overlapping Cards edit stopped the pilot. Source hashes in the test installation remained unchanged in both cases. Actual local reconciliation and 19 native tests remain pending. No production installation or data changes.
 
+### R10c R03 — native test import
+
+MAC 1 confirmed successful local reconciliation of all four UI files and 88/88 offline tests. The native block stopped during collection because the sibling test helper was imported as a top-level module, although tests is a Python package. R03 corrects the import to tests.test_v1_r10a_native and ensures the package marker in the temporary copy. The import failure and correction were reproduced in a minimal pytest package, and all 88 offline tests passed again. Application payload and UI merge bases are unchanged. The 19 native tests remain to be executed on MAC 1; the import correction is not a native engine acceptance result. No production changes or API calls.
+
 ## Next architecture steps (after R10 acceptance)
 
 1. V1-02B.2b: activate external data root; verify transfer, process handling and portable filesystem operations.
