@@ -44,6 +44,14 @@ Status 2026-12-06: open acceptance checklist, not implemented. Architecture work
 - I04: retain profile/weight information in Cards, model match history, Ratings, Data & Stats and Living-Lab where applicable. Series/Factory retain configured profiles. No new classification formula or duplicated data store.
 - I05: include these changes in the priority-one UI acceptance on MAC1, then synchronize MAC2 and Windows. After this bounded UI round, return to the planned physical data separation and architecture work; no additional research or redesign cycle.
 
+## Import and export acceptance
+
+- T08–T10: expose weight class (per actor when asymmetric) and documented Go:Chess profile in the existing transfer selection; filter across the full match inventory before pagination, retain column-header sorting and allow existing individual/multiple/all-filtered selection workflows.
+- T11: import preview identifies the matches, models, weight classes and rule profiles where known, plus counts and existing/conflicting records. Unknown historical metadata stays unknown.
+- T12–T14: retain centrally visible actual progress, consistent controls, accessible scrolling and a clear completion summary; preserve existing import conflict and duplicate semantics, no new guard system.
+- T15: verify native cross-platform exchange among MAC1, MAC2 and Windows using a small mixed historical 1:1 and new 2:1/3:1 sample, including an Observer-bearing case and a resumed match. Verify IDs, original configuration, rule versions, raw JSONL/API evidence, Observer rows, revision/Refund lineage, timestamps and X positions; compare replay and profile attribution before/after, and check repeat import. Do not silently overwrite conflicting evidence.
+- Distinguish existing diagnostic Case exports, selective match-transfer bundles and future complete workspace copies. Check the existing supported import/export contracts rather than assume every export is an import format. Full workspace relocation belongs to V1-02B.2b, not this UI round. No new export format, transfer redesign, or paid games required. R10d verified one real 2:1 case in a copied reference Data Core; cross-device native acceptance is still open.
+
 ## Acceptance and working method
 1. Compare actual current MAC1 source/UI with known good versions rather than assume every regression originated in R10 (Observer scroll behavior changed earlier).
 2. Fix layout and UI delivery only. No further engine, data-schema, rating-formula, cache or guard changes; do not alter original evidence. No paid API matches needed for layout checks.
