@@ -1,0 +1,47 @@
+# ANDY V1 — Architecture and engineering log
+
+Status: 2026-12-05. Development record, not a public release announcement.
+
+## Stable design principles
+
+- One common application core for macOS and Windows; separate local instance configuration and research workspaces.
+- Preserve established UI navigation, sorting and interaction patterns. Changes to these require explicit agreement. Cards and Ratings should open inside the app by default; a deliberate external-tab action is available in the header.
+- Central, visible loading indicators; real processing stages rather than artificial progress. Load only what the current view needs; separate expensive calculations from presentation. Do not introduce redundant caches or runtime guards without demonstrated need.
+- Preserve original research evidence. Historical records must not be rewritten or silently reinterpreted. A problematic record must not prevent unrelated evidence from remaining accessible.
+
+## Development milestones
+
+| Milestone | Scope and status |
+|---|---|
+| V1-02B.1 / R01–R07 | Relative paths, code/data-root groundwork, platform compatibility, reduced repeat archive parsing, targeted replay, UI feedback, pagination and column sorting. Shared baseline tested on macOS and Windows. UI speed remains unsatisfactory despite backend improvements; full load-on-demand is deferred. |
+| R08 | Shared model match-history modal for Cards and Ratings, showing opponents, weight classes and results. Settings loading indicator. |
+| V1-02B.2a | Prepare physical data separation, use existing path adapters, preserve default in-app Cards/Ratings navigation. External data copy verified in a test environment, not yet activated as a production workspace. |
+| R09 | Remove hard-link dependency from live start and completion file publication; reuse the existing match lock and atomic rename. User confirmed installation. |
+| R10a | Variable Go-to-Chess ratio: isolated engine and data pilot. Native macOS run of corrected pilot: 17 schedule/SQLite tests and 15 native tests passed. No production installation. |
+| R10b | Arena configuration, replay/observer, series, rematch and Factory integration candidate. 37 offline contract tests passed in reconstructed environment; 19 native tests pending. First macOS attempt stopped before tests because two UI source files differed from the reconstructed baseline. R02 of pilot supports three-way reconciliation of those two files **in a temporary copy only**, and stops on a merge conflict. Tested with synthetic non-overlapping edits and an overlapping conflict; actual local merge remains unverified. |
+| R10c / R10 release | Pending: rule-profile-aware ratings, cards, statistics, model match history, research/lab, historical Doctor compatibility, transfer and complete native end-to-end acceptance. Do not enable variable profiles in production until integrated. |
+
+## R10 — rule profiles and alternating Go moves
+
+The ratio is expressed as Go : Chess, with 1:1 the default. Go moves must alternate between the two actors, never give one actor two consecutive Go moves. Preserve the existing 1:1 main-phase order (White Chess, White Go, Black Chess, Black Go); additional Go pairs alternate White/Black. For example, 3:1 extends that cycle with two additional White/Black Go pairs. Go-only continuation after closure of the chess layer must also alternate. The pilot covers 2:1, 3:1 and 5:1.
+
+The candidate uses existing x_go_moves and records the ruleset version and round_action_index; historical v1.1 and new variable v1.2 profiles remain distinguishable. The event index X is not a calculated multiple of round number. Match identity, round, action slot, actor, game phase, and API attempts are distinct. Resume and Refund must recover the exact position and next actor. No new SQLite table or historical rewrite is planned; configuration and state are transported by existing evidence structures.
+
+The existing 1:1 flow is the compatibility reference. Ratings currently assume 1:1 in parts of their calculation; merely exposing the UI parameter would therefore be insufficient. Separate rating profiles by ratio are proposed, subject to scientific validation. Model cards and statistics must expose the configuration and distinguish comparable denominators. Rule version and ratio must survive export and import. Historical proof compatibility must be established through replay equivalence rather than blindly adding new engine hashes.
+
+### Making-of / test lessons
+
+- The initial native closed-chess test used a position with kings and a bishop, which was already drawn for insufficient material. Correcting the test to capture a rook (not changing the engine) led to all 32 R10a tests passing.
+- R10b first-run baseline mismatch concerns the arena and replay UI modules. An exact-source comparison or conflict-free three-way merge is necessary; a hash mismatch alone is not evidence that local changes are erroneous.
+- R10b R02 local merge mechanism is confined to the offline pilot. No production source, database, or evidence is changed. Native R10b result remains open.
+- Backend benchmark gains did not automatically translate into a faster interactive UI. Future architecture must reduce work done on ordinary view opening rather than merely optimize repeated full calculations.
+
+## Next architecture steps (after R10 acceptance)
+
+1. V1-02B.2b: activate external data root; verify transfer, process handling and portable filesystem operations.
+2. V1-02B.3: multiple independent workspaces, initially select at launch. Each workspace keeps its database and evidence together. Code updates do not replace research data.
+3. V1-03: optional Living-Lab / research edition on the same core, not a separate fork.
+4. V1-04: public release structure, curated demo workspace, documentation and clear boundaries for private research material.
+5. V1-05: Windows and macOS distribution; reproducible installation and cross-platform acceptance.
+
+No private research data, API keys, or production source files are included in this document. The roadmap is subject to acceptance of the individual milestones.
