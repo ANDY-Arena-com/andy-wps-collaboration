@@ -1,0 +1,46 @@
+# ANDY V1 — UI restoration & consistency (Priority 1)
+
+Status 2026-12-06: open acceptance checklist, not implemented. Architecture work (external data root, multi-workspace and Living-Lab separation) is paused until UI restoration is accepted. R10 variable Go:Chess rules, original evidence and historical compatibility must be preserved.
+
+## Arena
+- A01–A03: restore board scaling with cockpit visible on the right; do not wrap cockpit below board. Explicit hide/show remains available.
+- A04: header controls (Start/Pause/Stop/timer/etc.) must never overlap.
+- A05: Arena and Observer must be usable side by side in separate browser windows.
+- A06: verify layout across existing themes, in particular BROWN and DARK.
+- A07: revise the New Match Go:Chess selector; exact interaction design remains to be agreed. Preserve 1:1 default and alternating Go schedule.
+
+## Observer
+- O01–O03: remove newly introduced nested vertical scrollbars; restore established expander dimensions and one overall vertical scroll area, with content reachable without clipping.
+- O04–O07: keep the three AI assessment columns and Chess/Go/ANDY charts side by side, scale together instead of stacking. No clipped content at narrow desktop widths.
+- O08: preserve existing navigation/header/expander interactions.
+- O09–O10: investigate and fix the reported NiceGUI empty slot stack error in andy_observer_pulse01.py at ui.timer creation. Verify live and replay updates, including detached Observer windows. Check evidence completeness separately; the traceback alone does not establish a game-engine or storage failure.
+
+## Navigation and shared components
+- N01–N02: open the corresponding actor's existing Model Card directly from Observer, using the shared implementation.
+- N03–N04: Cards and Ratings open inside the app by default, external tabs only on explicit request.
+- N05: preserve shared Model Match History, including opponents, weight classes, rule profiles and results. Model Card and Match History are distinct functions.
+- N06–N07: retain technical model identity (provider/API ID) and match context, including during live matches. Opening/closing a card must not interrupt game/Observer.
+- T01–T07: unify existing external-tab buttons across applicable modules (Observer, Cards, Ratings; Data & Stats and Living-Lab where supported). Proposed shared header convention: same external-link icon, size, style and localized tooltip, upper right before close. Preserve current view context and Observer synchronization; do not introduce new tab workflows without agreement.
+
+## Settings
+- S01: reduce explanatory text and unused vertical space above model table; retain essential information and controls.
+- S02: model list is primary content; allocate adequate height at normal and split-window dimensions.
+- S03: fix clipped lower rows/scrolling, ensure every model and its actions can be reached.
+- S04: preserve model registration, search, technical identities, status, Match Coverage, Logos/Brands and Transfer tabs. No unrelated settings redesign.
+- S05: retain centrally visible loading indicator, especially on MAC 2.
+
+## Preserve previously accepted UI behavior
+- L01: central, clearly visible loaders for Home and heavy views; Ratings uses actual Load / Calculate / Display stages, not simulated progress.
+- L02: preserve normal gameplay/API status bars in their established positions. No new overlay blocks after loading is done.
+- R01: Replay sorting via table headers over complete results; no replacement sorting dropdown. First/previous/next/last page controls and all records accessible.
+- R02: retain model match history and rule profile filters introduced in R08/R10; historical 1:1 remains default, no silent pooling of rating cohorts.
+- R03: preserve intentional external-tab controls and in-app navigation; test in both contexts.
+
+## Acceptance and working method
+1. Compare actual current MAC1 source/UI with known good versions rather than assume every regression originated in R10 (Observer scroll behavior changed earlier).
+2. Fix layout and UI delivery only. No further engine, data-schema, rating-formula, cache or guard changes; do not alter original evidence. No paid API matches needed for layout checks.
+3. Check native browser behavior at full-screen and side-by-side sizes, BROWN and DARK themes, Observer in-app and detached, live/replay contexts, Settings, Cards and Ratings. Capture before/after screenshots. Check interpreter configuration separately if still relevant (startup log showed inconsistent-looking Python paths; cause not verified).
+4. Retain R10 offline and historical acceptance as reference; add targeted UI regression tests. Do not equate passing backend tests with visual acceptance.
+5. MAC1 first, then MAC2 and Windows after acceptance. Resume architecture only after user approves restored UI.
+
+Open design decisions: exact Go:Chess selector, exact placement of actor Model Card trigger, and applicability of external-tab controls in modules that do not yet support them. No code change or UI fix is claimed by this document.
