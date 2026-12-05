@@ -59,6 +59,10 @@ A first interactive 2:1 sandbox match was reported on 2026-12-05. It provides pr
 - R10c remains an offline pilot, not a production installer. The 19 native engine tests require the local chess dependency. Native Doctor compatibility with existing pinned proof hashes, full historical data regression, transfer, legacy ratings, observer-assessment RFI and native UI acceptance remain open. No further paid experiments are required for architecture acceptance. No research files or production code published here.
 - The prior interruption left a partial working tree; work resumed from that tree and the test suite was rerun rather than assuming it had completed.
 
+### R10c R02 — local source alignment
+
+The first R10c native run stopped before tests: Cards index.html and Ratings V2 view differed from the reconstructed R09 baseline. The R02 pilot extends the existing temporary-copy three-way reconciliation (Arena and Replay) to these two files; HTML is not compiled as Python. Candidate source payloads and tests are byte-identical to R10c R01. The 88 offline tests passed with simulated non-overlapping edits in all four files; an overlapping Cards edit stopped the pilot. Source hashes in the test installation remained unchanged in both cases. Actual local reconciliation and 19 native tests remain pending. No production installation or data changes.
+
 ## Next architecture steps (after R10 acceptance)
 
 1. V1-02B.2b: activate external data root; verify transfer, process handling and portable filesystem operations.
