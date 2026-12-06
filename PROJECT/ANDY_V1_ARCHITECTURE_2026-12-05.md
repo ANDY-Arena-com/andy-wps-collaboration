@@ -1,6 +1,6 @@
 # ANDY V1 — Architecture and engineering log
 
-Status: 2026-12-05. Development record, not a public release announcement.
+Status: updated 2026-12-06. Development record, not a public release announcement. The decision dated 2026-12-06 governs the current implementation order.
 
 ## Stable design principles
 
@@ -84,7 +84,23 @@ MAC 1 confirmed the complete R10d cumulative offline pilot: all four local UI so
 
 The cumulative R10 production code installer is now prepared for the R09 / 02B.2a baseline: 47 application files and five regular test files, with exact application payload from the accepted R10d pilot. Three reference-dependent native/historical test modules remain in the offline pilot. The installer uses the same local UI three-way reconciliation as the pilot, compiles changed Python files before writing and keeps a copy of previous code outside the installation. Installation, repeat installation, preservation of synthetic local UI changes and unchanged data sentinels were verified in a reconstructed environment; 97 offline tests passed after installation. No runtime guards, data migrations or further API matches. Windows without Git requires an exact UI baseline or separately reconciled source files. Production browser acceptance on MAC 1 and native installation on MAC 2/Windows are pending. Once accepted, proceed to V1-02B.2b external data-root activation. The variable Go:Chess ratio is a permanent architectural research dimension, not a requirement to conduct more experiments now.
 
-## Next architecture steps (after R10 acceptance)
+## Original architecture roadmap (2026-12-05; historical planning)
+
+## Decision 2026-12-06 — bounded architecture completion before final UI
+
+**Current decision; supersedes the earlier UI-first pause and the subsequently discussed complete architecture stop.** The project lead chooses to complete exactly three remaining architecture projects early and in this order, then consolidate the UI once on the resulting architecture. This is a bounded change of sequence, not authorization for a general rewrite.
+
+1. V1-02B.2b — Physical Data Separation: activate an external data root using the existing path contracts, with portable file operations, transfer and evidence equivalence.
+2. V1-02B.3 — Multi-Workspace: independent datasets using one application codebase; select at startup initially, no unnecessary live-switch complexity.
+3. V1-03 — Living-Lab-Separation: optional research module on the same core, not two divergent implementations.
+4. Final UI restoration and consistency: complete the existing [acceptance checklist](ANDY_V1_UI_RESTORATION_2026-12-06.md), including the newly observed Observer clipping and unreadable embedded match table. Native full/split-window browser acceptance, then MAC2 and Windows synchronization.
+5. Freeze a stable V1 baseline and return to concrete functional product maintenance. Public release and distribution remain downstream tasks, not authorization for further generic architecture work.
+
+The reasoning is practical: each remaining structural project can again affect the UI; repeated final polishing before those structural changes has caused avoidable rework. Previously accepted behaviors are still binding throughout the three projects. Fix genuinely blocking defects as needed; final visual consolidation is deferred, not discarded. No unsolicited redesign, speculative guards, redundant cache, or unrelated refactoring. Use actual current sources and known-good visual references, keep original research evidence and the R10 variable rule-profile hook intact. Verify functional equivalence and affected UI after each project; distinguish isolated tests from native acceptance. The Go victory timing conflict is a separate open correctness item requiring explicit rule agreement; this sequencing decision does not change game rules or historical results.
+
+**Making-of:** [MO-16 — Entwicklung im Zickzack](ANDY_MAKING_OF_STORIES_20261130.md). The decision records both substantive achievements and repeated regressions rather than treating test counts as product stability. No implementation or production acceptance is claimed by this documentation change.
+
+## Earlier planned milestones (reference)
 
 1. V1-02B.2b: activate external data root; verify transfer, process handling and portable filesystem operations.
 2. V1-02B.3: multiple independent workspaces, initially select at launch. Each workspace keeps its database and evidence together. Code updates do not replace research data.
