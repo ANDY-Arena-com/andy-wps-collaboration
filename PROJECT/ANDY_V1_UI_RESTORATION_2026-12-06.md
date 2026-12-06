@@ -1,6 +1,17 @@
 # ANDY V1 — UI restoration & consistency (Priority 1)
 
-Status 2026-12-06: open acceptance checklist, not implemented. Architecture work (external data root, multi-workspace and Living-Lab separation) is paused until UI restoration is accepted. R10 variable Go:Chess rules, original evidence and historical compatibility must be preserved.
+Status 2026-12-06: partially implemented, native UI acceptance open. The revised sequence below supersedes the earlier UI-first pause. R10 variable Go:Chess rules, original evidence and historical compatibility must be preserved.
+
+## Current priority decision — 06.12.2026
+
+The project lead has revised the sequence: complete Physical Data Separation, Multi-Workspace and Living-Lab-Separation first, then final UI consolidation on the resulting architecture. The original UI-first order below is retained as historical context, not the current gate. All acceptance items remain open until actually verified. Blocking defects can be fixed during the three projects, but cosmetic polishing and unrelated redesign are deferred. See [current architecture decision](ANDY_V1_ARCHITECTURE_2026-12-05.md).
+
+Native feedback on R11 and its model-details follow-up:
+- O11 — Observer height: removing inner scrollers did not ensure that the embedded content fits. The screenshot shows the three comparison charts clipped at the lower expander boundary before Economy. Restore correct content height and ensure the last chart and all controls are reachable through the shared outer scroll area, both during initial load and subsequent updates, at full/split-window widths. Do not solve clipping by reintroducing the unwanted nested scrollbars.
+- S08 — Embedded match-history contrast: in the DARK model-detail History & Assignment tab, the table body and filter area render white with nearly white text. The standalone match-history modal had a readable dark appearance. Ensure foreground and background are inherited or defined consistently in the actual embedded context, verify all existing themes (particularly DARK and BROWN), including filter labels, table rows and state changes. Preserve shared component functionality; do not rebuild it as a separate table.
+- These two native observations invalidate any earlier suggestion of full visual acceptance from isolated Chromium fixtures. Exact implementation causes remain to be verified against current source. No screenshots, raw research evidence or production code published by this documentation change.
+
+
 
 ## Arena
 - A01–A03: restore board scaling with cockpit visible on the right; do not wrap cockpit below board. Explicit hide/show remains available.
