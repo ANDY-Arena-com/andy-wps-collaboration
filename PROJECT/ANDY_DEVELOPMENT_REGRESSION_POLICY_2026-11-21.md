@@ -126,3 +126,13 @@ Die Untersuchung vom 21.11.2026 hat eine im klassischen Dateiabgleich **unsichtb
 [**Fallprotokoll mit Beweiskette, Installer-Kontrakt und offenem Teststand**](./ANDY_SYNC_FEATURE_GATE_CASE_2026-11-21.md).
 
 **Chronologie beachten:** Die Diagnose in Abschnitt 2 und die Prioritäten in Abschnitt 5 sind der Zustand **vor** der späteren Studio-Launcher-Reparatur. Der Launcher auf 8080 ist jetzt gezielt bestätigt; vollständiger Designer-Apply-/Replay-/App-Regressionsabschluss dagegen weiterhin nicht nachgewiesen. Bei Threadwechsel diese aktuelle Ergänzung als maßgeblich verwenden.
+
+## 8. Verbindlicher Zusatz: PORT-NEUTRALITY (06.12.2026)
+
+Der Fall des verschwundenen Replay-Löschen-Buttons zeigt erneut die bereits am 21.11. dokumentierte Fehlerklasse. Auf MAC1 fehlte der Button bei 8084; bei Wechsel der Startkonfiguration auf 8080 erschien er wieder. Die vorherige Quellcode-Diagnose identifizierte die absolute Portbedingung in replay_delete_allowed. Eine Löschoperation wurde damit nicht abgenommen.
+
+**Verbindlich:** Portnummern dürfen keine fachlichen Berechtigungen oder Feature-Verfügbarkeit bestimmen. Startport aus launch.json, tatsächlicher Laufzeitport, Instanzrolle und Workspace-Zugriff sind getrennte Größen. Gleichwertige Studio-Konfigurationen müssen auf unterschiedlichen freien Ports dieselbe Funktionalität besitzen. Abweichende Rollen und echte Schreib-/Leserechte dürfen weiterhin unterschiedliche Funktionen begründen. Auch eine Abweichung vom Startport ist allein kein Berechtigungsnachweis. Ein Default wie 8080 und legitime Netzwerkadressierung bleiben zulässig.
+
+Bei den ohnehin geplanten Arbeiten zur Datentrennung und Multi-Workspace bestehende Portbedingungen inventarisieren, ursprünglichen Schutzzweck prüfen und sachgerechte vorhandene Rollen-/Datenverträge nutzen. Keine pauschale Schutzentfernung, keine neuen redundanten Guards. Abnahme unter mehreren Startports (8080, 8081, 8084), mit gleichen und bewusst unterschiedlichen Rollen/Workspace-Rechten sowie parallelen Instanzen. Tatsächliche Browserfunktion und Aktion getrennt prüfen; destruktive Tests nur mit Testdaten. Die aktuelle Arbeitskonfiguration 8080 ist kein Beweis der Portneutralität. Dies konkretisiert Abschnitt 7, ohne ein weiteres APP-seitiges Schutzsystem einzuführen.
+
+[Architekturvertrag und Abnahmekriterien](ANDY_V1_ARCHITECTURE_2026-12-05.md) · [Making-of MO-17](ANDY_MAKING_OF_STORIES_20261130.md). Umsetzung und vollständiges Audit offen.
