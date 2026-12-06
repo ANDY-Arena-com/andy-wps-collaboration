@@ -5,9 +5,24 @@ Status: updated 2026-12-06. Development record, not a public release announcemen
 ## Stable design principles
 
 - One common application core for macOS and Windows; separate local instance configuration and research workspaces.
+- Port neutrality: network endpoints are configurable; functionality and authorization follow explicit roles and workspace access, never an absolute port number.
 - Preserve established UI navigation, sorting and interaction patterns. Changes to these require explicit agreement. Cards and Ratings should open inside the app by default; a deliberate external-tab action is available in the header.
 - Central, visible loading indicators; real processing stages rather than artificial progress. Load only what the current view needs; separate expensive calculations from presentation. Do not introduce redundant caches or runtime guards without demonstrated need.
 - Preserve original research evidence. Historical records must not be rewritten or silently reinterpreted. A problematic record must not prevent unrelated evidence from remaining accessible.
+
+## PORT-NEUTRALITY — mandatory runtime contract (2026-12-06)
+
+A port is a configurable network endpoint, not an instance identity, feature flag or authorization credential. The configured initial port (e.g. in .vscode/launch.json), the effective runtime port and the instance role are distinct. A main Studio instance launched on any supported free port must expose the same functions as the equivalent Studio instance on 8080. A child/parallel instance may have deliberately different permissions, but these must follow its explicit role and workspace access, not an absolute port number or merely the difference from the configured initial port. Two independent writable workspaces may each have a main instance on different ports.
+
+**Observed case:** on MAC1, Replay's Delete button was absent on 8084 and present after changing the launch configuration to 8080 (native screenshots, 06.12.2026). The prior source diagnosis identified replay_delete_allowed in andy_match_purge.py: the Studio branch requires cfg.port == 8080, in addition to archive/root conditions. The old restriction may have served a legitimate multi-instance protection purpose; its assumptions no longer match freely configurable ports. This is a confirmed visibility difference, not a destructive-operation test. 8080 remains the project's current working/test configuration, not a product requirement or a permanent fix.
+
+**Scope for Physical Data Separation / Multi-Workspace:**
+- Inventory absolute-port conditions, URL construction and instance/child launch contracts across Replay/Delete, Transfer, Resume/Refund, Doctor, Settings and detached views/Observer synchronization. Investigate before changing; do not assume all UI problems are port-related.
+- Use existing explicit instance roles, workspace identity/access and actual operation-specific constraints. Preserve genuine read-only/archive protections and checks for the affected active match. Do not equate an externally located data root with read-only access. Verify concurrency semantics against the real existing implementation before modifying destructive operations.
+- Derive links and child endpoints from actual runtime configuration; legitimate default ports, socket binding and routing are not prohibited. No new port registry, redundant runtime guards or blanket removal of protections.
+- Acceptance: same role, workspace and permissions on 8080, 8081 and 8084 yield equivalent function availability and behavior; explicitly different roles/read-only access retain intended restrictions; parallel processes sharing a workspace and separate writable workspaces remain distinguishable. Use disposable fixtures for destructive-operation tests. Include actual browser visibility and action outcomes, not merely server startup or source equality. Windows/macOS acceptance remains pending.
+
+This is not a new fourth architecture project: it is part of the three bounded projects already agreed. See the [development policy](ANDY_DEVELOPMENT_REGRESSION_POLICY_2026-11-21.md) and [Making-of MO-17](ANDY_MAKING_OF_STORIES_20261130.md). The earlier FEATURE-GATE-01 incident on 21.11.2026 demonstrates that this failure class was already documented; the current case makes the general invariant explicit. No implementation or full audit is claimed here.
 
 ## Development milestones
 
