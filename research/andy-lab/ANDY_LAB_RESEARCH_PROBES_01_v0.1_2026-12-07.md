@@ -34,3 +34,11 @@ Jede Probe liefert Messdefinition, Einheit, Population und Ausschlüsse, Abdecku
 Fragen-IDs/Capability-Tags lokal many-to-many verknüpfen; Messmöglichkeiten, Grenzen und neue Fragen festhalten. Allgemeiner Code und Methodik können nach Freigabe auf GitHub dokumentiert werden, die private Matrix und Resultate nicht. Keine zusätzliche Forschung allein für Publikationsdesign. Research Economy: lokale Probes ohne API-Kosten, spätere Interpretationen/Experimente transparent separat.
 
 Die bestehenden RFI-/Replay-/Observer-Funktionen und der tatsächliche aktuelle MAC1-Code sind vor produktiver Integration zu prüfen. Nutzung des regulären Kopie-Updatewegs; keine weiteren temporären Entwicklerinstallationen. V1-Architekturfolge und offene Bugs bleiben bestehen. Whitepaper-Prototyp bleibt unverändert. 
+
+## 4. Wiederverwendung: konkrete Quellcode-Funde im V2.7-Paket
+
+- `andy/features/replay/views/andy_geometry_pilot01.py`: validiert 13×13-Go-Frames, beschreibt diagonale Strukturen, Dichte und bestimmte geometrische Änderungen.
+- `andy/features/replay/views/andy_mirror_alert16.py`: sieben räumliche Transformationen, Vergleich mit letzter gegnerischer Go-Aktion, einzelne sichere Zelländerung, explorative Scores. Die vorhandene Nullannahme (gleichverteilt über leere Felder) ist ausdrücklich kein kalibriertes Legalitäts-/Phasenmodell; Scores nicht als Wahrscheinlichkeit absichtlicher Spiegelung verwenden.
+- `andy/features/replay/controllers/andy_replay_frames.py` und `andy/application/adapters/replay_state_adapter.py`: vorhandene Replay-Rekonstruktion, belegte und rekonstruierte Zustände auseinanderhalten.
+
+RP-01 soll diese vorhandenen Bausteine für matchübergreifende Forschung erschließen, nicht ihre Logik duplizieren. Ergänzungsbedarf: farbvertauschte Zustandsähnlichkeit (nicht dasselbe wie Aktionsspiegelung), Polarisation, phasen- und regelvergleichbare Kohorten. Quellcodebefund, keine native Ausführung oder neue Messung.
