@@ -10,6 +10,7 @@ Basis: ausgelieferter 10a9d9k, native Abnahme offen. Anforderungen und Prüfaufg
 - [ ] Native Abnahme 9j/9k: gleichmäßiger Ereignistakt vs Originalzeit, historische Uhr, Seek/Pause/Fullscreen, konsistente Filmkapitel; Zeitlücken/Altprotokolle nicht erfinden; HTML/MP4/Preview-Abgleich auf MAC1/MAC2. Zwei ältere Testfehler und elf wegen APP-Abhängigkeiten blockierte Tests gesondert prüfen.
 
 ## P1 – sichtbarer Feinschliff und Replay-Integrität
+- [ ] Intro mit tatsächlichem Spiel-/Partiedatum aus der DB (nicht Export- oder Publikationsdatum), gut lesbar in der bestehenden Metadatenzeile; bei fehlendem oder widersprüchlichem Datum keine Erfindung, bei logischen Fortsetzungen den zentral definierten Partiedatumsvertrag verwenden. Preview, HTML und MP4 konsistent.
 - [ ] Originalfarbe auch für BLACK explizit wählbar: ORIGINAL erhält Masterfarben ohne erzwungene Abdunklung; SIDE/Auto bewusst separat; Figur und Go-Stein, Speichern/Laden, Preview/HTML/MP4.
 - [ ] Kurzes Intro mit belegten Highlights; konfigurierbare Dauer und optionale Spoiler-Vermeidung; keine erfundenen Aktionen, Highlight-Clip und chronologischen Replay-Verlauf klar unterscheiden.
 - [ ] Lange Modellnamen: adaptive Schriftgröße, Umbruch/Abstand, keine Überlagerung von Logo, Tokenbudget, VS oder Ergebnisrahmen; beide Seiten und Intro/Spiel/Finale/Thumbnail prüfen.
