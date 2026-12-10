@@ -44,3 +44,8 @@ Basis: ausgelieferter 10a9d9k, native Abnahme offen. Anforderungen und Prüfaufg
 3. KI-Text und privater YouTube-Testupload, Wiederholung ohne Duplikat, bewusste Freigabe.
 4. Materialkanal-POC und Serienstandard, dann 10–20 Light-Produktionen.
 Priorisierung und zusätzliche Abnahmedetails sind Vorschläge aus dem Entwicklungsdialog; Freigabe durch Projektleitung. Keine Ausführung oder automatische Veröffentlichung durch diese Liste.
+
+## Freigegebene Arbeitsreihenfolge und Fortschritt (10.12.2026)
+01 Timing & Replay Integrity → 02 Production Management → 03 Results & Ratings → 04 YouTube Publishing (privater Test) → 05 Premium Design Refinement → 06 Adaptive Material Channels → 07 Manufactory Automation → 08 Production Release. Analysis-Konzeption parallel, gemeinsame Komponenten später Studio/Analysis.
+
+**01 / 10a9d9l geliefert, native Abnahme offen.** MP4-Sequenzkollision reproduziert und behoben, unabhängiger mittiger 3-Sekunden-Countdown, gemeinsamer Timingauftrag mit Rendererbestätigung, Farbalerts und markierte Fehlversuche, kontrastierende Brettmarkierungen, HTML-Begründungsoption für neue Projekte aktiv. 62 gezielte Tests bestanden, 1 übersprungen (fehlendes python-chess). Echte MP4-Frame-Reihenfolge separat geprüft. Details im [Release-Handoff](ANDY_PRODUCER_RELEASE_10A9D9H_2026-12-09.md#10a9d9l--replay-integrity-10122026). Keine Checkbox als nativ abgenommen markieren, bis reale MAC1-Produktion erneut gerendert und geprüft ist; vollständige APP-Alertparität, MAC2 und frühere blockierte Tests offen. Danach 02: DB-Picker und Exportarchiv. Keine weiteren Arbeitspakete in 9l umgesetzt.
