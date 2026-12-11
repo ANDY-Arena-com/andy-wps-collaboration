@@ -70,3 +70,35 @@ Priorisierung und zusätzliche Abnahmedetails sind Vorschläge aus dem Entwicklu
 **Medienarchitektur:** Arena experimentiert; Producer inszeniert; YouTube weckt Interesse und schafft Gesprächsanlässe; Journal vertieft; Community kann neue Fragen anregen. Das Making of ist eine bereichsübergreifende redaktionelle Säule, nicht einem Producer-Modus untergeordnet. ChatGPT übernimmt auf Wunsch der Projektleitung die Master-Rolle für integrative Dokumentation, Querverbindungen und Making-of-Synthese über alle ANDY-Bereiche; menschliche Projektleitung bleibt verantwortlich für Prioritäten, Freigaben und empirische Abnahmen. Keine autonome dauerhafte Überwachung anderer Threads behaupten. Siehe [Making-of MO-22](ANDY_MAKING_OF_STORIES_20261130.md#mo-22--vom-spiel-zum-publizierten-werk-10122026).
 
 **Max Reduce:** First Collection mit zehn realen Produktionen bleibt Ziel; danach Nutzerfeedback und Agile Mona Lisa. Materialabnahmen und weitere nicht publikationskritische Optimierungen zurückgestellt, nicht gelöscht. Anforderungen oben sind Arbeitsaufträge, keine Implementierungsbehauptung.
+
+
+## 11.12.2026 – One Producer / Multiple Modes: threadübergreifende Arbeitsteilung
+
+**Entscheidung der Projektleitung:** Zielarchitektur und Arbeitsteilung im Studio-/Light- und Screen-Dialog abgestimmt; am 11.12. zur Protokollierung freigegeben. Ein Producer mit vier Arbeitsmodi (Studio/Atelier, Light/Manufactory, Analysis/Laboratory, Screen). Publishing ist gemeinsame nachgelagerte Infrastruktur, kein zusätzlicher Produktionsmodus. Shorts sind Ausgabeformat. Keine vorsorgliche Großmigration.
+
+**Empirischer Zwischenstand 10.–11.12.:** Studio-MP4-Export und direkter YouTube-Upload vom Nutzer bestätigt, Bildqualität ausdrücklich positiv bewertet. JSON-Drehbuchimport praktisch bestätigt (Falken-Teaser), Austausch eines bestehenden Kranich-Drehbuchs und Director’s Cut von 164 auf 81 s. BOARD_CAMERA01 R02 nach anfänglichem Patch-Konflikt: Brettperspektive vom Nutzer positiv abgenommen. STUDIO03 MOTION01: tatsächlicher MP4-Asset-Import und Kombination mit vorhandenen Studio-Layern per Nutzer-Screenshot bestätigt. Vollständiger MP4-Export mit eingebettetem bewegtem Video, dessen Originalton und plattformübergreifende Abnahmen noch offen. Originalton des Video-Layers im ersten Stand bewusst stumm, separate Audio-Assets bleiben Konzeptbasis. UPLOAD_PROGRESS01 und EXPORT_URL01 ausgeliefert; separate native Abnahme nicht belegt. Screen: laut Handover vom 10.12. zwei native Testfilme mit separatem Python-/Playwright-Prototyp (Full HD, 25 FPS), virtuelle 4K-Fläche bestätigt, nicht vollständiger 4K-Export oder Dual-View-Synchronisierung. Screen-Klickdummy noch nicht an reale Aufnahmeengine angeschlossen.
+
+### Vereinbarte Zuständigkeiten
+
+| Studio-/Light-Thread (produktive Integration) | Screen-Thread (Exploration und Prototypen) |
+|---|---|
+| Gemeinsames Producer-Framework, Tool Registry, Mode Profiles | Redaktionelle Filmsprache für Screencasts, Informationsziele und Drehbücher |
+| Timeline und Layer, gemeinsames Asset Management | Stimmen-Casting, experimentelle Sprachgenerierung |
+| Audio-Asset-Integration, gemeinsames Voice-Studio-UI | DE/EN-Synchronisationsversuche, sprachgeführte APP-Regie |
+| Gemeinsamer Projekt-/JSON-Vertrag, Rendering und Publishing | Cursor, Spotlight, Scrollen und Zoom |
+| Integration in produktiven Producer | APP Control, Screen-spezifische Quellenadapter, separate Screen-Prototypen |
+
+Menschliche Projektleitung priorisiert, vermittelt Handoffs, entscheidet und nimmt praktisch ab. Keine parallelen Änderungen an denselben produktiven Producer-Dateien ohne Abstimmung. Keine autonome Chat-zu-Chat-Synchronisierung behaupten; GitHub und explizite Handoffs als gemeinsamer dokumentierter Anker.
+
+### Zielarchitektur (Entwicklungsleitlinie, kein neuer verbindlicher JSON-Vertrag)
+
+Producer Core (Komposition, Zeit, Projekte, Rendering), Tool Registry (einmal implementierte Werkzeuge), Production Sources (Partie/SVG, Video, interaktive APP, Grafik/Forschungsdaten mit geeigneten Quellenadaptern), Mode Profiles (Sichtbarkeit, Voreinstellungen und agentische Arbeitsabläufe), Project State (Drehbuch, Assets, Layer und individuelle Regie). Studio inszeniert individuell; Light automatisiert serienorientiert; Analysis recherchiert und vermittelt Evidenz; Screen demonstriert Anwendungen didaktisch. Unterschiede sind mehr als Button-Sichtbarkeit. Optional ausgeblendete Werkzeuge dürfen keine Regie- oder Mediendaten entfernen oder die Ausgabe ändern. Anwendbarkeit einer Funktion, Sichtbarkeit eines Werkzeugs und Sichtbarkeit eines Film-Layers bleiben getrennt. Perspektivischer Moduswechsel im selben Projekt ohne Datenverlust; aktuell noch nicht als durchgängige Funktion abgenommen.
+
+### Nächster gemeinsamer Proof: Voice Studio
+
+- [ ] Screen-Thread erprobt geeignete Stimmen, DE/EN, tatsächliche Sprachdauer, Sprechertext und Synchronisierung mit APP-Aktionen an konkreten Casts; übergibt nachweisliche Anforderungen und Beispiele.
+- [ ] Studio-/Light-Thread übernimmt auf Basis des aktuellen Quellstands die gemeinsame UI und Audio-Asset-Integration; Sprachdateien als reguläre Assets, Anbieter und Sprachmodell austauschbar. Gemeinsame Schnittstelle für Zeitbezug, Asset-Referenz und Projektpersistenz abstimmen; bestehende Formate bevorzugen.
+- [ ] Empirische Abnahme: Sprechertext/Audio erzeugen bzw. importieren, Vorschau, Timing, Mischung mit Musik/Effekten und Export; Wiederverwendung einer einmal implementierten Funktion in geeigneten Modi nachweisen. Keine zweite Implementierung allein für Screen.
+- [ ] Studio-Motion-Export nativ prüfen; keine neuen Optimierungen auf Verdacht. Danach redaktionelle Filmqualität und First Collection weiterverfolgen.
+
+**Entwicklungsprinzip:** Gegenstrom zwischen Exploration und Integration. Neue Möglichkeiten ändern Anforderungen und ursprüngliche Pläne; erst konkret erproben, dann Gemeinsamkeiten synchronisieren. Max Reduce bei Implementierung, Vielfalt in der Anwendung. Die emergente Entstehung dieser Zielarchitektur wird in [Making of MO-23](ANDY_MAKING_OF_STORIES_20261130.md#mo-23--wenn-11--3-wird-11122026) dokumentiert.
