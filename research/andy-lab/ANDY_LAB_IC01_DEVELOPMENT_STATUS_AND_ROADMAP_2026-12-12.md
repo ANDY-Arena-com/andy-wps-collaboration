@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 12.12.2026 · v1.0 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 12.12.2026 · v1.1 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -55,7 +55,7 @@ Observer-Research-Population dedupliziert derzeit nach (match_id,event_index,ori
 |---|---|---|
 | R01 | Native Ersttests abgeschlossen, T01-Teilscope | Gezielte Indizes belegt; Einzelindex-/Import-/Skalierungstests offen |
 | R02 | Native Pipeline-Messung abgeschlossen | Experimentelle Wiederverwendung belegt, kein Release |
-| R03 | Implementierungskandidat 0.1 lokal erstellt und synthetisch geprüft; native Validierung offen | Auftragsgebundener Population Cache; identische Ergebnisse und >=2x Gesamtbeschleunigung gemischter Abfragen als Ziel |
+| R03 | Implementierungskandidat 0.1 native Performance-/Äquivalenzprüfung bestanden; Preflight und Invalidierung offen | Auftragsgebundener Population Cache; identische Ergebnisse und >=2x Gesamtbeschleunigung gemischter Abfragen als Ziel |
 | R04 | geplant | Local Research Retrieval: schmale SQL-Projektionen, gezielte Indizes, FTS5-Benchmark, Treffer/Abdeckung/negative Kontrollen, Originalevidenz bei Bedarf |
 | R05 | geplant | Pattern Discovery: Event, Sequence, Relationship, Dynamics, Recurrence; lokale Kandidaten, Vergleichs-/Gegenfälle, semantische Prüfung nur gezielt |
 | R06 | geplant | Intelligence Continuity: RP-02-Erweiterung, Level/Variability/Responsiveness, Fehler-/Recovery-Kosten, Model/Provider/Observer Drift; kontrollierte Experimente separat freigeben |
@@ -72,7 +72,7 @@ Auf ruhender lokaler ANDY-Kopie, außerhalb Spiel/Sync:
 ```bash
 /opt/anaconda3/envs/cair4_env/bin/python ~/Downloads/ANDY_IC01_R03_VALIDATE.py "$PWD" --label MAC1
 ```
-Ergebnis: ANDY_IC01_R03_MAC1_....json in Downloads. **Dieser native Bericht liegt noch nicht vor.**
+Ergebnis: ANDY_IC01_R03_MAC1_....json in Downloads. **Nativer R03-0.1-Bericht eingegangen: Performance-/Äquivalenz-Gate bestanden.**
 
 Gates vor Integration:
 1. Native gemischte Folgen: 100% deterministische Ergebnisgleichheit (Full/Compact, Referenzen, Abdeckung), >=2x lokale Gesamtbeschleunigung als Ziel, nicht als schon erreichter Wert; Baseline und Erstaufbereitung einrechnen.
@@ -82,4 +82,9 @@ Gates vor Integration:
 5. Keine Originaldatenmutation, keine neuen Provider-Aufrufe oder Kosten. Reale API-/Token-Ersparnis und End-to-End-Geschwindigkeit erst in separatem freigegebenem Vergleich.
 
 ## 5. Statusgrenzen
-Dokumentation und lokale Testbatches vorhanden. Keine produktiven Indizes installiert, kein produktiver Population Cache integriert, keine neue APP-Release- oder wissenschaftliche Publikationsfreigabe. Keine empirische Silent-Update-/Provider-Manipulationsdiagnose. Kein privater Rohdatenbestand oder ausführbarer Patch in GitHub veröffentlicht. Aktueller nächster Schritt ist der native R03-Bericht, danach Änderungskonsistenz und Integration auf Kopie. Weitere Entwicklung nach Prinzip: messen → gezielt optimieren → erneut messen → Qualität und neue Forschungsfähigkeit prüfen.
+Dokumentation und lokale Testbatches vorhanden. Keine produktiven Indizes installiert, kein produktiver Population Cache integriert, keine neue APP-Release- oder wissenschaftliche Publikationsfreigabe. Keine empirische Silent-Update-/Provider-Manipulationsdiagnose. Kein privater Rohdatenbestand oder ausführbarer Patch in GitHub veröffentlicht. Aktueller nächster Schritt ist R03-0.2 Preflight, danach gezielte Änderungskonsistenz-/Lifecycle-Tests und Integration auf Kopie. Weitere Entwicklung nach Prinzip: messen → gezielt optimieren → erneut messen → Qualität und neue Forschungsfähigkeit prüfen.
+
+## 6. Nachtrag R03-0.1 / R03-0.2 (12.12.2026)
+Native R03-0.1 auf MAC1: zwei alternierende 12-Abfrage-Folgen, 24/24 Ergebnispaare (Full/Compact/Snapshot/Größe) gleich, 5/5 Scope-Selbsttests, je Auftrag 3 Populationen geladen und 9 Cache-Treffer. Median 23.200,06 → 5.832,38 ms (3,978x, 74,86% lokale Ersparnis einschließlich Erstaufbereitung). Ziel >=2x erfüllt. Serialisierter Umfang 8.047.918 Bytes, kein RAM-Wert. Nur ruhende Kopie, keine produktive Invalidierung, keine API-/UI-Messung.
+
+R03-0.2 Preflight vorbereitet: beobachtete Dateizugriffe und SQLite-Sidecars kategorisiert, Metadatenänderungen als diagnostischer Hinweis, separat Python-Allokationen und Wiederholbarkeit gemessen. 11/11 isolierte Scope-/Fixture-Tests und synthetischer Test mit Original-execute bestanden; keine reale Mutation des Archivs, keine vollständige Abhängigkeits- oder Snapshot-Garantie. Native Preflight-Ausführung offen. Details und Batch-SHA in [Issue #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7656333980). Kein APP-Commit oder VPS-/Sync-/Producer-Eingriff.
