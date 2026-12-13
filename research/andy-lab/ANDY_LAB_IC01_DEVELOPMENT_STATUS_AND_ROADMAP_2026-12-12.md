@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 12.12.2026 · v1.1 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 13.12.2026 · v1.2 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -51,22 +51,22 @@ Pro Arena-Abfrage: 88,472 JSON-Dekodierungen, 2 Kataloge, 198 Replay-Ladevorgän
 Observer-Research-Population dedupliziert derzeit nach (match_id,event_index,origin,evidence_sha256,model). Für reguläre Statistik sinnvoll; für longitudinale Observer-Drift müssen wiederholte Einzelaufrufe mit Zeit, technischer Modellidentität, Provider, Prompt-/Konfigurationsprovenienz und Originalreferenz erhalten bleiben. Separater read-only Call-Abfragezugang, bestehende Statistik unverändert. V7-Adaptivity-Projektion ist rollierender Mittelwert des Spielkonto-Inkrements über zehn eigene Versuche inklusive Nichtausführung, mit Reset bei Resume/Refund; keine direkte Messung strategischer Adaptivität oder physischen Computes. Ressourcen-Responsivität, operative Korrektur, strategische Anpassung und Wirkung auseinanderhalten. Silent Update, effizientere Inferenz, Routing, Reporting, Glättung, Cache, Preisstrategie/Quersubventionierung sind zu unterscheidende Hypothesen.
 
 ## 3. Operativer Fahrplan (Reihenfolge festgelegt)
-| Paket | Status 12.12.2026 | Ziel / nächstes Gate |
+| Paket | Status 13.12.2026 | Ziel / nächstes Gate |
 |---|---|---|
 | R01 | Native Ersttests abgeschlossen, T01-Teilscope | Gezielte Indizes belegt; Einzelindex-/Import-/Skalierungstests offen |
 | R02 | Native Pipeline-Messung abgeschlossen | Experimentelle Wiederverwendung belegt, kein Release |
-| R03 | Implementierungskandidat 0.1 native Performance-/Äquivalenzprüfung bestanden; Preflight und Invalidierung offen | Auftragsgebundener Population Cache; identische Ergebnisse und >=2x Gesamtbeschleunigung gemischter Abfragen als Ziel |
-| R04 | geplant | Local Research Retrieval: schmale SQL-Projektionen, gezielte Indizes, FTS5-Benchmark, Treffer/Abdeckung/negative Kontrollen, Originalevidenz bei Bedarf |
+| R03 | R03.1–4 native Offline-Gates bestanden; R03.5 nicht integriert | Gemeinsamer Generation-/Lifecycle-Vertrag, freigegebene Basis, Integration und Regression offen |
+| R04 | R04.1 lexikalischer FTS5-Test nativ bestanden; R04.2 Bridge-Referenztest vorbereitet, nativ offen | Local Research Retrieval: schmale SQL-Projektionen, gezielte Indizes, FTS5-Benchmark, Treffer/Abdeckung/negative Kontrollen, Originalevidenz bei Bedarf |
 | R05 | geplant | Pattern Discovery: Event, Sequence, Relationship, Dynamics, Recurrence; lokale Kandidaten, Vergleichs-/Gegenfälle, semantische Prüfung nur gezielt |
 | R06 | geplant | Intelligence Continuity: RP-02-Erweiterung, Level/Variability/Responsiveness, Fehler-/Recovery-Kosten, Model/Provider/Observer Drift; kontrollierte Experimente separat freigeben |
 | R07 | geplant | Evidence to Production: revisionsgebundene Evidence Packages und Kontextfenster, kein Producer-Rendering im Lab |
 
-R-Nummern bezeichnen Entwicklungsreihenfolge, T-Nummern die Benchmark-Methodik, Q-Nummern Forschungsabfragen. Nicht mit vorhandenen Capability-/Forschungsregister-IDs verwechseln. T02 FTS, T03 Selektions-/Sequenzvergleich, T04 reale API-/Kostenmessung, T05 Wachstum, T06 Import-/Write-/Locklast, T07 Resource Dynamics sind noch nicht vollständig abgenommen. R03 ist nächster konkreter Schritt; R04–R07 werden anhand der Ergebnisse präzisiert. Optionale lokale Embeddings erst nach belegtem Bedarf und Qualitätstest.
+R-Nummern bezeichnen Entwicklungsreihenfolge, T-Nummern die Benchmark-Methodik, Q-Nummern Forschungsabfragen. Nicht mit vorhandenen Capability-/Forschungsregister-IDs verwechseln. T02 FTS, T03 Selektions-/Sequenzvergleich, T04 reale API-/Kostenmessung, T05 Wachstum, T06 Import-/Write-/Locklast, T07 Resource Dynamics sind noch nicht vollständig abgenommen. R04.2 ist nächster konkreter Schritt; R03.5 bleibt ein separates gemeinsames Integrationsgate. R05–R07 werden anhand der Ergebnisse präzisiert. Optionale lokale Embeddings erst nach belegtem Bedarf und Qualitätstest.
 
 ## 4. R03 — aktuelles Arbeitspaket und Abnahme
 Entscheidung: expliziter Cache pro Forschungsauftrag; kein globaler Cache, keine dauerhafte zweite DB. Kompatible Populationen innerhalb des Auftrags einmal laden; neue Aufträge beginnen frisch. Getrennte Populationstypen, getrennte Observer-Provenienz. Datenstand im Ergebnis sichtbar; bei Änderung keine stille Vermischung. Vorhandene Snapshot-ID deckt noch nicht alle Änderungen/Doctor-/Eligibility-/Workspace-Provenienzen ab. Kein Claim einer bereits implementierten vollständigen Invalidierung.
 
-**Aktuell ausgelieferter Testbatch:** ANDY_IC01_R03_VALIDATE.py, SHA256 6b12b8352e0a0c8fbc63cbfb7ca8c56918edd9903b42d72fee8d99908ea9749a (laut [R03-Handoff](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7655972160)). Lokale Arbeitsdatei im Entwicklungsdialog, nicht im Repository. 5/5 synthetische Scope-Selbsttests und Compile-/synthetische Zweifach-Äquivalenz mit Original-execute bestanden. Keine APP-Datei geändert; minimal erweiterte execute-Funktion ausschließlich im Prozessspeicher, sieben bekannte Modulhashes werden geprüft. Zwei gemischte 12-Abfrage-Folgen, Baseline/Kandidat in alternierender Reihenfolge, ohne verschachtelten Profiler, execute+compact, Ergebnis-/Mutationsprüfung außerhalb Timer. Größenproxy kein RAM-Messwert.
+**Historischer erster Testbatch:** ANDY_IC01_R03_VALIDATE.py, SHA256 6b12b8352e0a0c8fbc63cbfb7ca8c56918edd9903b42d72fee8d99908ea9749a (laut [R03-Handoff](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7655972160)). Lokale Arbeitsdatei im Entwicklungsdialog, nicht im Repository. 5/5 synthetische Scope-Selbsttests und Compile-/synthetische Zweifach-Äquivalenz mit Original-execute bestanden. Keine APP-Datei geändert; minimal erweiterte execute-Funktion ausschließlich im Prozessspeicher, sieben bekannte Modulhashes werden geprüft. Zwei gemischte 12-Abfrage-Folgen, Baseline/Kandidat in alternierender Reihenfolge, ohne verschachtelten Profiler, execute+compact, Ergebnis-/Mutationsprüfung außerhalb Timer. Größenproxy kein RAM-Messwert.
 
 Auf ruhender lokaler ANDY-Kopie, außerhalb Spiel/Sync:
 ```bash
@@ -82,9 +82,63 @@ Gates vor Integration:
 5. Keine Originaldatenmutation, keine neuen Provider-Aufrufe oder Kosten. Reale API-/Token-Ersparnis und End-to-End-Geschwindigkeit erst in separatem freigegebenem Vergleich.
 
 ## 5. Statusgrenzen
-Dokumentation und lokale Testbatches vorhanden. Keine produktiven Indizes installiert, kein produktiver Population Cache integriert, keine neue APP-Release- oder wissenschaftliche Publikationsfreigabe. Keine empirische Silent-Update-/Provider-Manipulationsdiagnose. Kein privater Rohdatenbestand oder ausführbarer Patch in GitHub veröffentlicht. Aktueller nächster Schritt ist R03-0.2 Preflight, danach gezielte Änderungskonsistenz-/Lifecycle-Tests und Integration auf Kopie. Weitere Entwicklung nach Prinzip: messen → gezielt optimieren → erneut messen → Qualität und neue Forschungsfähigkeit prüfen.
+Dokumentation und lokale Testbatches vorhanden. Keine produktiven Indizes installiert, kein produktiver Population Cache integriert, keine neue APP-Release- oder wissenschaftliche Publikationsfreigabe. Keine empirische Silent-Update-/Provider-Manipulationsdiagnose. Kein privater Rohdatenbestand oder ausführbarer Patch in GitHub veröffentlicht. Aktueller nächster Schritt ist R04.2 auf der ruhenden MAC1-Testkopie. R03.5 erst nach gemeinsamer Freigabe und verbindlichem Lifecycle-Vertrag. Weitere Entwicklung nach Prinzip: messen → gezielt optimieren → erneut messen → Qualität und neue Forschungsfähigkeit prüfen.
 
 ## 6. Nachtrag R03-0.1 / R03-0.2 (12.12.2026)
 Native R03-0.1 auf MAC1: zwei alternierende 12-Abfrage-Folgen, 24/24 Ergebnispaare (Full/Compact/Snapshot/Größe) gleich, 5/5 Scope-Selbsttests, je Auftrag 3 Populationen geladen und 9 Cache-Treffer. Median 23.200,06 → 5.832,38 ms (3,978x, 74,86% lokale Ersparnis einschließlich Erstaufbereitung). Ziel >=2x erfüllt. Serialisierter Umfang 8.047.918 Bytes, kein RAM-Wert. Nur ruhende Kopie, keine produktive Invalidierung, keine API-/UI-Messung.
 
-R03-0.2 Preflight vorbereitet: beobachtete Dateizugriffe und SQLite-Sidecars kategorisiert, Metadatenänderungen als diagnostischer Hinweis, separat Python-Allokationen und Wiederholbarkeit gemessen. 11/11 isolierte Scope-/Fixture-Tests und synthetischer Test mit Original-execute bestanden; keine reale Mutation des Archivs, keine vollständige Abhängigkeits- oder Snapshot-Garantie. Native Preflight-Ausführung offen. Details und Batch-SHA in [Issue #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7656333980). Kein APP-Commit oder VPS-/Sync-/Producer-Eingriff.
+R03-0.2 Preflight vorbereitet: beobachtete Dateizugriffe und SQLite-Sidecars kategorisiert, Metadatenänderungen als diagnostischer Hinweis, separat Python-Allokationen und Wiederholbarkeit gemessen. 11/11 isolierte Scope-/Fixture-Tests und synthetischer Test mit Original-execute bestanden; keine reale Mutation des Archivs, keine vollständige Abhängigkeits- oder Snapshot-Garantie. Native Preflight-Ausführung inzwischen bestanden (siehe Abschnitt 7). Details und Batch-SHA in [Issue #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7656333980). Kein APP-Commit oder VPS-/Sync-/Producer-Eingriff.
+
+## 7. Native Nachweise 13.12.2026 – R03.2 bis R04.1
+
+Alle folgenden Berichte wurden vom Betreiber als JSON aus der ruhenden MAC1-Testkopie übermittelt. Python 3.12.13, SQLite 3.53.2, ARM64. Kein produktiver APP-Patch, keine DB-Schemamigration, kein realer Provider-Aufruf in diesen Tests. Die nachfolgenden Teilnachweise sind keine kumulierte Release-Abnahme.
+
+| Stufe / Bericht (lokal) | Befund | Abnahmegrenze |
+|---|---|---|
+| R03.2 `ANDY_IC01_R03_PREFLIGHT_MAC1_20261213_093020_896275Z.json` | 11/11 Fixtures/Selbsttests, 6/6 stabile Vergleiche, 7/7 Modulhashes; 532 beobachtete lokale Pfade, 98 externe nur gezählt, keine beobachteten Metadatenänderungen oder Beobachtungsfehler | Beobachtungsabdeckung unvollständig, keine Inhalts-/Multi-Store-Snapshot-Garantie |
+| R03.3 `ANDY_IC01_R03_LIFECYCLE_MAC1_20261213_093620_572791Z.json` | 22/22 Lifecycle-Fixtures, 6/6 native RFI-Vergleiche, 3 Hits/3 Misses, 7/7 Modulhashes; Generationswechsel abgewiesen, neuer Scope lädt frisch | Temporäre SQLite-/Eligibility-Änderungen mit simuliertem koordiniertem Signal; kein realer Generation-Service, keine Erkennung unkoordinierter Writer |
+| R03.4 `ANDY_IC01_R03_CROSSOVER_MAC1_20261213_102059_350967Z.json` | 22/22 Lifecycle-Fixtures, 13/13 Protokolltests, native_equivalence=true, 8/8 Modulhashes inkl. attachments | Original vs In-Memory-Kandidat, deterministischer Provider-Stub, Testgeneration; kein RAG-/Attachment-/Real-Provider-Test, kein atomarer Handoff, keine Timingmessung |
+| R04.1 `ANDY_IC01_R04_FTS01_MAC1_20261213_104409_725781Z.json` | 8/8 Lexical-Fixtures, 12/12 exakt gleiche Treffermengen, 9 Probes mit Treffern, Negativkontrolle 0, quick_check=true | Physische aktuelle vollständige Entscheidungsrevisionen, normalisierte Thought/Error-Felder, keine semantische Suche oder logische Eligibility-Abnahme |
+
+### R03.2 – Ressourcen und Abhängigkeitsbefund
+532 lokale Pfade: 208 JSONL und 193 JSON im runs-Bereich, 13 Doctor/Resume/Refund (Metadaten **oder** Quellcode), 97 APP-Quellen/Assets, 21 sonstige lokale Pfade inkl. DB/Sidecars. Die Zählung umfasst beobachtete Pfade, auch Existenzprüfungen fehlender Dateien; keine Aussage über 532 unabhängige fachliche Datenquellen. Native Zugriffe und unentdeckte Abhängigkeiten möglich.
+Serialisierte Cache-Größe 8.047.918 B. Separater tracemalloc-Lauf: vor Close +16.413.309 B, Peak +33.213.467 B, nach Close +58.782 B gegenüber Messbeginn (99,64 % der vor Close zusätzlich erfassten Allokationen verschwunden). Enthält APP-Caches und Messaufwand; weder isolierter Cache-RAM noch RSS, keine Langzeit-/Parallel-Leak-Garantie. Keine Timing-Aussage.
+[Preflight-Nachweis](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7669823169).
+
+### R03.3/4 – vom Cache zum Auftragsvertrag
+Separater Scope je investigate()-Aufruf, nicht je Dialog/SESSION; explizite Identitäten für Workspace, Archiv, monotone aktive Generation, Evidenz, Berechnung. Prüfung vor/nach Loader/Auswertung, Provider, Synthese und Handoff; bei Änderung/Abbruch/Fehler kontrolliert schließen, keine weitere Synthese oder Provider-Anfrage. Bereits abgesandte Calls lassen sich dadurch nicht zurücknehmen. Neue Turns laden frisch, ältere Ergebnisse bleiben als historisch markierte Provenienz erhalten. Testfälle: ABA, Workspace-/Archivwechsel, getrennte Observer-Snapshots, mutierbare Resultate, unabhängige Worker, Cancel, Providerfehler, Early Finish und Synthesis-only. Bewusste Kandidatenentscheidung: lokale Fehler terminal, statt wie bisher generisch fortsetzbar; später korrigierbare DSL-Fehler gesondert beurteilen.
+Ein SQLite-Änderungszähler oder Datei-Stat allein reicht nicht. Core/HUB müssen den autoritativen Lifecycle-Vertrag bereitstellen; relevante Writer, Aktivierung, Reindex, atomarer oder lease-gesicherter Handoff und Abbruchsemantik gemeinsam klären. Keine langen DB-Transaktionen über KI-Dialoge. Kein produktiver Cache, solange das Signal nicht verlässlich ist. R03.1 Timing (3,978x) bleibt ein eigener Messnachweis und wurde in R03.3/4 nicht neu gemessen.
+[Lifecycle und Integrationsentwurf](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7669879170), [Crossover PASS](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7670490911), [HUB-Vertragsübergabe](https://github.com/OliverMerx/cair4_andy_game_v3/issues/25#issuecomment-7669879490).
+
+### R04.1 – Volltextindex als lexikalische Vorselektion (T02-Teilscope)
+14.007 physische Entscheidungsereignisse, 12.748 Thought nichtleer, 1.829 Error nichtleer, 14.004 mindestens eines; Felder überschneiden sich. Raw UTF-8 1.436.492 B, normalisiert 1.402.997 B. Python casefold + Unicode-alphanumerische Tokens, Akzente erhalten; SQL instr vs contentless FTS5 ASCII-Tokenizer auf identischer normalisierter Projektion. Je 20 warme alternierende execute+fetchall-Wiederholungen, nicht gesamte RFI-Pipeline.
+
+| Probe | Treffer | Scan ms (Median) | FTS ms (Median) | Faktor |
+|---|---:|---:|---:|---:|
+| king | 22 | 3.575104 | 0.011208 | 318.96 |
+| capture | 23 | 3.396729 | 0.010167 | 334.11 |
+| territory | 83 | 3.381646 | 0.019292 | 175.29 |
+| illegal | 43 | 3.405209 | 0.012937 | 263.20 |
+| timeout | 0 | 3.337562 | 0.007041 | 473.98 |
+| checkmate | 0 | 3.288625 | 0.006730 | 488.69 |
+| ko | 252 | 3.596500 | 0.042521 | 84.58 |
+| king AND check | 10 | 3.518959 | 0.010813 | 325.44 |
+| go_board_phrase | 1 | 3.338125 | 0.016854 | 198.06 |
+| illegal_move_phrase | 1 | 3.300208 | 0.010021 | 329.33 |
+| german_koenig | 669 | 3.409750 | 0.100812 | 33.82 |
+| negative_control | 0 | 2.981603 | 0.006271 | 475.50 |
+
+Alle Trefferlisten identisch. Schnellster Faktor **mit Treffern** 334,11x, Nulltreffer separat berichten. Projektionsaufbau 236,13 ms, Indexaufbau 16,74 ms, zusammen 252,87 ms; Projektion 1.581.056 B, zusätzlicher Index 950.272 B, zusammen 2.531.328 B. Erstaufbau bei Gesamtleistung mitrechnen. Textabdeckung ist nicht semantische Recall-Qualität; ein nicht gefundenes Wort beweist nicht das Fehlen des entsprechenden Ereignisses. Thought = protokollierte Äußerung, nicht Zugang zum internen Denkprozess. Keine API-/Tokenersparnis gemessen.
+[R04.1 PASS und R04.2 Handoff](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24#issuecomment-7670801001).
+
+## 8. Nächstes Gate: R04.2 Logical Evidence Retrieval
+Vorbereiteter lokaler Batch `ANDY_IC01_R04_LOGICAL01.py`, dokumentierter SHA256 d797b4d09c1d1a774ead524192a3ee599110a1031f1cda1949a6844e6edfb201. 8/8 Such-Fixtures und synthetischer Bridge-Roundtrip laut Handoff bestanden; native Ausführung noch offen. Bestehende Workspace Bridge (match_catalog, read_match, event_by_reference) statt paralleler Evidenzschnittstelle; eligible logische Projektion, temporärer In-Memory-FTS5-Index, physischer Vergleich beschreibend, kanonische vs source_only Referenzen, begrenzte deterministische Stichprobe, Revision-Pin und stale-revision-Ablehnung, Katalog vor/nach. Keine vollständige Byteprüfung sämtlicher Originale und keine globale Snapshot-Garantie. Physische/logische Differenz nicht als Fehler oder Korrektur vorwegnehmen.
+Auf ruhender bisheriger MAC1-Testkopie:
+```bash
+/opt/anaconda3/envs/cair4_env/bin/python ~/Downloads/ANDY_IC01_R04_LOGICAL01.py "$PWD" --label MAC1
+```
+Danach R04 gezielter Kontextzugriff/Abdeckung/strukturiert+lexikalisch kombinieren, R05 Sequenz-/Mustervergleich, R06 Ressourcen- und Kontinuitätsforschung, R07 Evidenzübergabe. Reihenfolge kann durch Befunde angepasst werden; R03.5 unabhängig als gemeinsames Release-Gate.
+
+## 9. Architektur- und Lernstand
+[Master Architecture V01](https://github.com/OliverMerx/cair4_andy_game_v3/blob/main/docs/ANDY-MASTER-ARCHITECTURE-V01-2026-12-12.md) ist gemeinsame Arbeitsreferenz; HUB koordiniert CODE-SYNC/Release. [COMMON-RC01 SOURCE R01](https://github.com/OliverMerx/cair4_andy_game_v3/issues/25#issuecomment-7669708912) dokumentiert einen konsolidierten Source-Kandidaten, keine allgemeine Release-Freigabe. RESULT01 bleibt separat offen; ein nachgewiesener gemeinsamer Ergebnisprojektionsfehler wäre auch für Lab-Auswertungen zu prüfen. Keine eigenmächtige Korrektur historischer Resultate.
+Wesentliche Lernschritte: vom schnellen SQL zum tatsächlich dominanten Aufbereitungsengpass; von Wiederverwendung zur Auftragskonsistenz; von Beobachtung der Abhängigkeiten zum gemeinsamen Lifecycle-Vertrag; vom einzelnen Query-Test zum kontrollierten Forschungsdialog; von lexikalischem Finden zum revisionsgebundenen Belegen. Getrennte Evidenz- und Berechnungsidentität, Messdefinitionen/Metric Registry als gemeinsame semantische Referenzen. Keine Addition oder Multiplikation isolierter Beschleunigungsfaktoren. Lernfortschritt ist hier beobachtete Veränderung von Arbeitshypothesen, Entscheidungen und Testdesign, kein Nachweis von Modelltraining oder gemessener Entwicklungsproduktivität.
