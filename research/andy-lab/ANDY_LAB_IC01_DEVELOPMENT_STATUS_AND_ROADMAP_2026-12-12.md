@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 13.12.2026 · v1.16 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 13.12.2026 · v1.17 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -229,3 +229,26 @@ Projektleitung bestätigt Beginn der AP-Reihenfolge. Erster Kandidat ANDY_IC01_M
 20/20 synthetische Fixtures und Python-Compile bestanden. Orchestrierungs-Smoke mit echten Startrecords der drei übergebenen Case-ZIPs und synthetischer DB/Bridge erfolgreich: Gemini/GPT, Budget 350k, Cap4096 drei Treffer, zusätzlich Retries2 zwei Treffer; keine private ID/Originaltexte in Git. Kein nativer APP-/DB-Nachweis. Kandidat prüft sechs S1-Quellhashes (Bridge, Queries, Replay, Match Facts, Doctor logical projection, Resume migration), read-only/offline Python-Guard (kein OS-Sandbox-Nachweis), vollständige Trefferlisten/Pagination gegen unabhängigen Python-Scan, 50 alternierende warme Messungen je Probe inkl. Count/JSON, separat 3x bestehender Katalog+Labelselektion je Baseline-Probe (kein identischer JSON-Payload; keine direkte UI-Aussage), gezielte Detail-Referenz-/Stale-Prüfung, Anfang-/End-Katalog- und Metadatenvergleich, Index-/Projektionsaufbau und Speicher. Keine Echtzeit-/Live-/Refresh-/Skalierungsfreigabe. Initialer Vollkatalog bleibt derzeit teuer, dies wird separat in AP1B/AP2 adressiert.
 
 Native Ausführung auf bisheriger gestoppter MAC1-Testkopie: `/opt/anaconda3/envs/cair4_env/bin/python ~/Downloads/ANDY_IC01_MATCH_CATALOG01.py "$PWD" --label MAC1`. Bericht ANDY_IC01_MATCH_CATALOG01_MAC1_*.json in Downloads. Nächster Gate: nativer Bericht auswerten, konkrete Engpässe/Abdeckung/Äquivalenz prüfen, darauf AP1B (gezielte Aufbau-/Refresh-Strategie) und Explorer V0.2 bzw. SCALE-01 präzisieren. Kein APP-/DB-/VPS-/Sync-/Producer-/Regel-/Kosten-Eingriff. R03.5, R05.6/7, R06/R07 offen.
+
+## 24. AP1 MATCH-CATALOG-01A – Native MAC1 PASS (13.12.2026)
+
+Bericht ANDY_IC01_MATCH_CATALOG01_MAC1_20261213_180356_872124Z.json auf bisheriger gestoppter Testkopie; Python 3.12.13, SQLite 3.53.2, arm64, sechs erwartete Quellhashes. 20/20 Fixtures, 10/10 Suchproben gleich (Python-Referenz/SQL, Pagination), 6/6 bestehender Katalog+Labelselektion gleich, SQLite quick_check, stabiler Katalog-/Metadatenvergleich, 2/2 Detailreferenzen und 2/2 Stale-Revisionsablehnung, 0 blockierte Python-Auditoperationen. 199 eligible logische Matches, 398 Akteursslots, 54 verschiedene Display-Labels (nicht 54 nachgewiesene Backend-Identitäten).
+
+| Probe | Treffer / zurückgegeben | Bestehender Katalog+Selektion Median ms (n=3) | Kandidat warm Median ms (n=50) | Kandidat p95 ms |
+|---|---:|---:|---:|---:|
+| recent20 | 199/20 | 937.807 | 0.306 | 0.363 |
+| recent50 | 199/50 | 902.782 | 0.589 | 0.608 |
+| recent100 | 199/100 | 905.330 | 1.026 | 1.072 |
+| astra | 25/25 | 904.590 | 0.311 | 0.322 |
+| claude | 39/39 | 893.127 | 0.473 | 0.489 |
+| pair | 8/8 | 885.436 | 0.162 | 0.174 |
+| negative | 0/0 | — | 0.025 | 0.027 |
+| cap4096 | 54/20 | — | 0.255 | 0.265 |
+| budget350k | 38/20 | — | 0.253 | 0.271 |
+| documented_same_actor_config | 1/1 | — | 0.062 | 0.086 |
+
+Kandidat enthält Count und JSON, Altpfad nicht; Verhältnis der warmen Suchzeit zum wiederholten Vollkatalog für Astra ~2909x, kein isolierter Indexfaktor/kein UI-Speedup. Gleichprojizierter bereits vorbereiteter Python-Scan bei 6/10 Proben schneller, bei pair/budget etwa gleich, negative/spezifische Config SQL schneller; 199 Matches zu klein für einen allgemeinen Indexvorteil. Dominanter Hebel ist vermiedene wiederholte Vollerschließung. Initialer Katalog 1339.057ms, Metadatensammlung 646.236ms, SQLite-Aufbau 4.153ms (Indexanteil 0.821ms), zusammen 1989.446ms einmalig. SQLite-Pagebytes 339968 ohne Zusatzindizes, 425984 mit (416 KiB, +25.3% relativ zur schmalen SQLite-Projektion, kein RSS/kein Gesamt-DB-Overhead). Zusätzliche Python-Projektion im Speicher. Zwei gezielte Detailabrufe ohne Frames 102 Events/12.963ms und 4 Events/1.302ms; nicht repräsentativ für alle Replays oder Browser. JSON 20 neueste 29861B, 50 neueste 75432B, 100 neueste 130870B; zusätzliche schlanke List-/Research-Projektionen später messen.
+
+Coverage: Modell-Displaylabel 398/398; konfigurierte Identität, Strategie, Awareness, Effort, Budget je 312/398 (78.39%); dokumentierter Start-Provider und requested Modell je 108/398 (27.14%); Cap/Retries/Go-Moves je 156/199 (78.39%), Ruleset 154/199, Termination 189/199. 155 physische Starts, 1 logischer erster Start, 43 missing_or_ambiguous (21.61%). Nicht als Nichtübereinstimmung oder Default interpretieren; keine tatsächliche Inferenzroute aus Startdaten ableiten. Keine privaten Match-IDs oder Rohdaten in Git.
+
+Nächstes Gate AP1B (noch kein Testbatch): Aufbau-/Refresh-Strategie. Vorhandenes list_replay_matches unterstützt match_id-Filter, archive_catalog enthält fachliche Doctor-/Eligibility-/Sortierlogik; Quell- und Abhängigkeitsprüfung für selektive Neuprojektion (nicht blind nur geänderte IDs). Materialisierbare abgeleitete Metadaten auf revisionsgebundenen Testkopien, relevante Abhängigkeiten über Revision hinaus (Hide/Doctor/Resume/Refund/Quellen/Projektionsversion), unveränderte Ergebnisse und Referenzen gegen autoritativen Vollkatalog, neuer/geänderter/entfernter Fall, invalider Cursor, kontrollierte Generation, Cold/Warm-/Refresh-/Storage-Messung, klarer Fallback bei unklarer Änderung. Keine produktive zweite DB oder neue dauerhafte Architekturentscheidung. AP2 SCALE-01 danach; vorbereitete Python/SQL-Auswahl und Aufbau getrennt skalieren. Keine Extrapolation aus 199 Matches, keine UI-/Live-Abnahme. R03.5, R05.6/7, R06/R07 offen. Keine APP-/DB-/VPS-/Sync-/Producer-/Kostenänderung.
