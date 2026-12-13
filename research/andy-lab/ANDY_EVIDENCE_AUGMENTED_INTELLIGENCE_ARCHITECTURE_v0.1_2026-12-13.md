@@ -49,3 +49,6 @@ Die Filmidee „Nicht mehr rechnen. Besser finden.“ erklärt Retrieval als Bib
 ## 8. Abgrenzung
 
 Keine neue Parallelarchitektur, keine Änderung von APP, DB, VPS, Sync oder Producer, keine zusätzlichen API-Kosten, keine Behauptung neuer Modellfähigkeiten ohne Nachweis. Die laufende LAB-IC01-Roadmap bleibt maßgeblich; EAI benennt ihren gemeinsamen methodischen Zusammenhang.
+
+## 9. Unbekannte Research-Fälle – Validierungsergänzung 13.12.2026
+Die Fähigkeit, neue Fragen durch Kombination vorhandener Operationen ohne fragebezogene Neuprogrammierung zu bearbeiten, ist ein Ziel, kein bisher nachgewiesener Generalisierungserfolg. Neue Parameter, neue Kombinationen und fehlende Fähigkeiten/Evidenz unterscheiden. Vorab eingefrorene Kandidaten gegen unabhängigen Holdout prüfen; bestehendes Living Lab als Baseline, Qualität und Ressourcen gemeinsam messen. [OPEN-RESEARCH-01](ANDY_EAI_OPEN_RESEARCH_VALIDATION_01_v0.1_2026-12-13.md).
