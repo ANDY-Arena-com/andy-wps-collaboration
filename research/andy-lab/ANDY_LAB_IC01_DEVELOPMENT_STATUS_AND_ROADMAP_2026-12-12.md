@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 13.12.2026 · v1.18 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 13.12.2026 · v1.19 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -262,3 +262,22 @@ Expliziter SIMULIERTER Generation-/Dirty-Set-Vertrag: vollständige betroffene p
 Container/S1: Python-Compile, 20/20 übernommene 01A-Fixtures, 32/32 neue Refresh-Fixtures mit realem S1 SQL-Replay-Adapter und archive_catalog auf isolierter synthetischer Memory-DB; externe Workspace-/Doctor-/Exclusion-Pfade als kontrollierte Doubles. Neue/geänderte/entfernte Matches, same-revision Payload und Report-Evidence, Hide/Unhide, incomplete/Backfill, Serien-Root-Änderung über fremde ID, Eligibility/Doctor-Änderungen, unknown/gap, Fehler/Recovery, veraltete Cursor, Rollback geprüft. Zusätzlich separater Smoke des Native-Messharness in gleicher synthetischer Umgebung (11 Szenarien bei repeat=2), bestanden; kein Native-MAC1- oder Live-Nachweis. 14 S1-Quellhashes (bisherige 6 plus 8 direkte Abhängigkeiten), ggf. Source-Mismatch auf MAC1 bewusst fail closed, kein Patch. Python-Auditguard, rohe SQLite-Verbindung nur für feste :memory:-Test-DBs, Workspace-Reads mode=ro/query_only; kein OS-Sandbox-Nachweis.
 
 Native Aufruf auf bisheriger gestoppter MAC1-Testkopie: `/opt/anaconda3/envs/cair4_env/bin/python ~/Downloads/ANDY_IC01_MATCH_CATALOG01B.py "$PWD" --label MAC1`. Standard 3 Vollbaseline-Messungen (Katalog+Metadaten+Index), 15 Kandidatenphasen (initial; warm 3; erzwungene Dirty-1/5/20 je 3; unknown/gap je 1). Erzwungene Neuprojektionen auf unverändertem Original, nicht tatsächliche neue Partien. Jede Phase vollständiger Katalog-/Metadatenvergleich und 7 Such-/Paginationprobes gegen Referenz, alte Cursor abgelehnt, data_version stabil. Bericht ANDY_IC01_MATCH_CATALOG01B_MAC1_*.json. Nächstes Gate: Native Gleichheit und Refresh-Zeitanteile auswerten, SCALE-01 und stabilen Schlüssel-/Index-/Materialisierungsvertrag präzisieren; R03.5, R05.6/7, R06/R07 offen. Keine APP-/DB-Original-/VPS-/Sync-/Producer-/Regel-/Kostenänderung.
+
+## 26. AP1 MATCH-CATALOG-01B – Native MAC1 PASS, Performance-Engpass offen (13.12.2026)
+
+Bericht ANDY_IC01_MATCH_CATALOG01B_MAC1_20261213_190612_394422Z.json: Python 3.12.13, SQLite 3.53.2, arm64, 14 Quellhashes, 20/20 übernommene + 32/32 Refresh-Fixtures, 15/15 native Phasen equal und db_version_stable, 14/14 alte Cursor verworfen (initial ohne Cursor), stable, 0 blockierte Python-Auditoperationen. 199 logische Matches, 201 physische Katalogzeilen. Native Dirty-Sets erzwungen auf unverändertem ruhendem Archiv, keine echten neuen/editierten Partien. Synthetische Doctor-/Eligibility-/Workspace-Doubles; kein Live-/Writer-/globaler Snapshot-Nachweis.
+
+| Szenario | Gesamt ms Median | physisch neu / wiederverwendet | Metadaten neu | Verbesserung ggü. Vollbaseline |
+|---|---:|---|---|---:|
+| Vollbaseline (n=3) | 1542.847 | Vollaufbau | 199 | — |
+| initial (n=1) | 1562.281 | 201/0 | 199 | — |
+| warm ohne Dirty (n=3) | 1319.285 | 0/201 | 1 | 14.49% |
+| dirty 1 (n=3) | 1303.888 | 1/200 | 1–2 | 15.49% |
+| dirty 5 (n=3) | 1330.272 | 5/196 | 5–6 | 13.78% |
+| dirty 20 (n=3) | 1348.413 | 20/181 | 20–21 | 12.60% |
+| unknown full (n=1) | 1582.926 | 201/0 | 199 | — |
+| generation gap full (n=1) | 1561.773 | 201/0 | 199 | — |
+
+Native Funktionsgate bestanden, Skalierungs-/Refresh-Performance noch nicht ausreichend. Warm ohne Dirty: Katalog 658.802ms, Metadaten 656.301ms, Index 3.961ms (416KiB; kein RSS). Baseline Katalog 883.759ms, Metadaten 649.577ms, Index 3.992ms (Einzelmediane nicht additiv zur Gesamtmedianzeit). Kein signifikanter Mehrgewinn durch immer weniger Dirty-IDs belegt, Stichprobe n=3. Der vollständige SQL-Neuaufbau ist bei 199 Matches nicht Hauptengpass. Physische Neuprojektion reduziert, aber globale Katalog-/Metadatenarbeit bleibt dominant. 01B-Quellprüfung: archive_catalog führt Startabfrage pro physischer Zeile sowie globale Doctor-, Serien- und Eligibility-Logik aus. Refresh.collect liest logical_resume stets über bridge.read_match und _logical_archive_projection erneut. Native Phasen zeigen selbst bei nur einer Metadaten-Neuprojektion ca. 656ms; logische Projektion plausibler Verdacht, noch keine Subprofil-Messung, keine Kausalbehauptung. Unveränderte Generation wird bisher unnötig neu veröffentlicht; kein produktiver Autoritätsvertrag.
+
+Nächster vorgeschlagener Zwischenbatch MATCH-CATALOG-01C: zuerst gezieltes Subprofiling von Start-SQL/JSON, Doctor catalog_rows, logical_archive_projection/read_match, Exclusions, Kopieren und Index. Zunächst auf ruhender MAC1-Kopie bestehende Autorität als Oracle; Abhängigkeiten über Revision hinaus klären. Bei autoritativ unveränderter Generation künftig validierten Katalog ohne neue Veröffentlichung wiederverwenden (Testgeneration simuliert); nur wenn alle relevanten Inputs unverändert, andernfalls Refresh/Fallback. Logische und physische Metadaten getrennt auf Wiederverwendung prüfen; keine Umgehung von Doctor oder Revision/Eligibility. Erst nach Ursachenmessung optimieren, Gleichheit/Stale-Rejection und unbekannte Änderungen erhalten. SCALE-01 danach bzw. reine Suchskalierung separat; keine lineare Extrapolation aus 199 Matches. Kein 01C-Batch erstellt. R03.5, R05.6/7, R06/R07 offen. Keine APP-/DB-/VPS-/Sync-/Producer-/Regel-/Kostenänderung.
