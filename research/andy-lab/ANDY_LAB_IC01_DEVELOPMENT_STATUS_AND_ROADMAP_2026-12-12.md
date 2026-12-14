@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 14.12.2026 · v1.53 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 14.12.2026 · v1.54 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -598,3 +598,17 @@ Projektleitungsfrage nach erfolgreicher Piloterprobung: Piloten dauerhaft verank
 Projektleitung bestätigt vorhandenen Living-Lab-Standard ausdrücklich auch für Simulationen: Default „Provider-Standard (kein ANDY-Limit)“, manuelle Output-Limits optional 4096/8192/16384/32768/65536. Screenshot Research Dialog zeigt separate Untersuchung/Synthese-Limits; im Fixed-Position-Pilot zunächst ein gemeinsames Limit für alle Phasen, bei späterer Integration vorhandene Research Settings wiederverwenden. Vorhandene historische Bridge-Quelle aus S1 geprüft: research=True + max_output_tokens=None vermeidet ANDY-Fallback 2048; Anthropic benötigt max_tokens und versucht Modellmaximum abzurufen, andernfalls explizites manuelles Limit erforderlich. Keine Annahme unbegrenzter Provider-Ausgabe. Aktueller gemeinsamer APP-Code nicht erneut vollständig geprüft.
 
 Separater Pilot ANDY_EAI_SIMULATION02A.zip, SHA256 7b7267a12cb207874a7dbd30ba5e3e9c66c81225b755ffce3efc9eb934ee13a0. UI-Auswahl und Backend-Validierung; Default None an bestehende call_llm(..., research=True); manuelle Werte für sämtliche Modellcalls; Settings und aufgezeichnete Request-Limitparameter je Call (nicht als unabhängig bestätigte Providergrenze interpretieren). Historische Spielbedingungen/Scenariohash, Frage, Rechercheoperationen, Reasoning default, max6 Calls und Control-Logik unverändert; keine automatische Wiederholung. Python/JS-Syntax, vorhandene synthetische Selftests, sechs Limitmodi, sieben ungültige Werte, Provider-Maximum-Distinktion und drei Servicekonfigurationen mit Testdoubles bestanden, ZIP geprüft. Native 02A-Ausführung offen, keine echten API-Aufrufe, keine APP-/DB-/Sync-Änderung. Neon-Abbruch in 02 mit finish length, gemeldeten 0 Output-Tokens und unbekannten Reasoning-Tokens legt gezielten Vergleich nahe, beweist kein Overthinking. Nächster Versuch gleicher Spielstand, Neon vs Neon, identischer Prompt und sonstige Einstellungen, Provider-Standard gegenüber 4096. 
+
+## 61. LAB-INTEGRATION01 – verbindliche Projektleitungsvorgaben für den nächsten Entwicklungsstand (14.12.2026)
+
+Keine weiteren separaten Pilot-URLs oder eigenständigen Server als Nutzerworkflow. Simulation und dauerhafte Speicherung direkt in bestehendes Living Lab integrieren, vorhandene Navigation, Research Settings (Provider-Standard ohne ANDY-Limit), Research Dashboard, My Research / Results, Evidence Explorer, Modellregistry, Provider-Bridge und Replay/Brettdarstellung nach Ist-Inventur wiederverwenden. Vorhandene Piloten bleiben Referenz-/Regressionstests. Gemeinsamen APP-Stand mit HUB/Core abstimmen; keine isolierte Simulation02B.
+
+Projektleitung korrigiert außerdem ausdrücklich den Default-Text: nicht den alten Pilotprompt übernehmen, sondern folgenden vollständigen Wortlaut als editierbaren Standard für Fixed Position mit bedingter Pflichtrecherche verwenden:
+
+A) Analysiere die aktuelle ANDY-Spielsituation aus deiner Sicht und bestimme deine Ausgangsstrategie und deinen nächsten Zug.
+
+B) Falls du Archivzugriff hast, führe mindestens eine selbständig formulierte Recherche durch. Entscheide selbst, welche historischen Informationen für deine konkrete Spielsituation relevant sein könnten.
+
+C) Interpretiere die gefundenen Erkenntnisse im Kontext des aktuellen Spielstands. Bestimme anschließend deine Strategie und deinen nächsten Zug erneut. Begründe, warum du deine ursprüngliche Entscheidung änderst oder beibehältst.
+
+Identischer vollständiger Text für Control und Guided, Zugriff als separate Versuchsbedingung. Autonomous später separat und explizit mit freiwilliger Rechercheentscheidung. Kein stilles Abschneiden der Frage in UI, Backend, Providerübergabe oder Speicherung (frühere Reports endeten bei „beib“); Roundtrip-Test mit exaktem Text einschließlich Absätzen. Keine konkreten Suchinhalte oder Befunde vorgeben. Keine APP-/DB-/Sync-Änderung in diesem Dokumentationsschritt.
