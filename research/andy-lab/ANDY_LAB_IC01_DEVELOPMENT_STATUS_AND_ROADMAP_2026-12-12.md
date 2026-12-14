@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 14.12.2026 · v1.23 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 14.12.2026 · v1.24 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -357,3 +357,18 @@ Bei 10k alle neun gemessenen Suchproben mit Count/JSON p95 <=5ms (Maximum Pair 2
 100k Python vorbereiteter Scan mit Count/JSON Median pair_config 58.206ms vs SQL 7.218ms (~8.06x), rare 54.112 vs0.0424ms (~1276x). Nicht mit 01A-Faktoren multiplizieren. 20 Pair+Config JSON 17545B, keine Eventevidenz/Tokenmessung. 100k initial SQLite 150405120B (150.4MB/143.4MiB), reine Projektion 121724928B, Zusatzindizes 28680192B (+23.56% zur Projektion, kein Gesamt-Archiv-Overhead). Prozess-Peak-RSS 593559552B inkl. Referenzdaten, Oracle, temporärem zweiten Index; kein isolierter Index-RSS. Indexaufbauanteil 591.319ms, synthetische Datengenerierung separat826.255ms, Vollrebuild1633.212ms, read-only Reopen+Vokabular+erste Pair-Query63.583ms (OS cache nicht geflusht). Updates 1 = ein Insert je Trial; 10/100 = gemischte Insert/Edit/Delete, Median0.428/2.897ms, n=3, vollständige Oracle-Validierung außerhalb Timer; kein realer Import-/Commit-/Durability-/E2E-Wert. 
 
 Nächste Empfehlung: AP1D Doctor-Quellenerschließung (scan_sources Restengpass aus 01C) priorisieren, da breite vorbereitete 100k-Suche bereits im zweistelligen ms-Bereich und 10k-Ziel erreicht. Optional gezielte SCALE-01A2-Optimierung breiter Modell-/Paarungspfade über EXPLAIN QUERY PLAN, sortiergebundene Keyset-Selektion und getrennten Count, nur bei messbarem Gewinn und identischer Semantik. SCALE-01B tatsächliche Aufbereitung/Import-/Parallelitätsprüfung, Explorer V0.2 und R03.5 bleiben offen. Keine neuen Batches in diesem Schritt. Kein APP-/DB-Original-/VPS-/Sync-/Producer-/Regel-/Kosten-Eingriff.
+
+## 31. Prioritätsentscheidung: praktische Wirkung vor weiterer Skalierungsoptimierung (14.12.2026)
+
+Projektleitung: Bei derzeit rund 200 Partien müssen nicht alle zukünftigen Performance-Probleme gelöst werden. Speed-Optimierung ist eine Daueraufgabe. Das bisherige Fundament soll jetzt in tatsächlichen Living-Lab-Tests und beim Laden vorhandener Partien Wirkung zeigen. Diese Entscheidung ersetzt die nächste Priorität aus Abschnitt 30, nicht die offenen Qualitäts-/Integrationsgates.
+
+Operative Reihenfolge (konkrete Umsetzungsvorschläge):
+1. SELECTIVE-LOAD-01: tatsächliche aktuelle Replay-/Data-&-Statistics-/Rating-/Modellkarten-Ladepfade auf abgestimmter Quellbasis prüfen, Baseline mit vorhandenem Bestand. Gemeinsame Katalog-/Projektion-/Cache-Nutzung und bedarfsgerechtes Laden, vollständige fachliche Statistikpopulation erhalten. Kleinster reversibler Kandidat mit messbarer Nutzerwirkung.
+2. Living Lab Integration: bestehende RFI-/Crossover-Verträge erhalten; validierte R03-Scopes und geeignete R04/R05-Retrieval-Fähigkeiten nutzbar machen. R03.5 gemeinsames Integrationsgate bleibt verbindlich (Generation/Invalidierung/Releasebasis, RESULT01, gemeinsame Regression, Rückfallpfad).
+3. EAI Explorer V0.2 als praktisch erfahrbare gemeinsame Match-Selektion; kein zweiter produktiver Katalog und keine neue Parallelarchitektur.
+4. RESEARCH-COMPOSITION-01 inkl. R05.6/7 und OPEN-RESEARCH-01.
+5. RESEARCH-JOKER-01 offline/sandbox; live und kostenpflichtige Versuche nur separat freigeben. R06/R07 bleiben bestehen.
+
+MATCH-CATALOG-01D (Doctor scan_sources), SCALE-01A2 (breite Suchpfade), zusätzliche große Skalierungstests als fortlaufender Performance-Backlog; Wiederaufnahme anhand realer Engpässe. SCALE-01B/Import-/Parallelitäts-/Lifecycle-Sicherheitsprüfungen in dem Umfang durchführen, der für den jeweils geplanten Integrationsschritt erforderlich ist; nicht allein wegen zukünftiger 100k-Ziele blockieren, aber keine produktive Freigabe ohne notwendige Korrektheits- und Sicherheitsnachweise. Native Testbatches bleiben experimentelle Evidenz; keine bereits gemessene Browser-/APP-Beschleunigung behaupten.
+
+Nächstes Gate: abgestimmte tatsächliche Quellbasis und aktuelle Ladepfade identifizieren; Baseline und Kandidat auf isolierter Kopie, messen mit rund 200 Partien (erste Liste, gezieltes Replay, wiederholte Living-Lab-Abfragen, Statistik, vollständige Ergebnisgleichheit, sichtbare Latenz, Fehler/Invalidierung). Keine neue APP-Änderung oder neuer Batch in diesem Dokumentationsschritt. Keine VPS-/Sync-/Producer-Änderung; gemeinsame Basis und R03.5 mit HUB koordinieren.
