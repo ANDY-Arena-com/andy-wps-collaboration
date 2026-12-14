@@ -1,5 +1,5 @@
 # ANDY Living Lab — LAB-IC01: Ist-Stand und Entwicklungsfahrplan
-**Stand: 14.12.2026 · v1.22 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
+**Stand: 14.12.2026 · v1.23 · Arbeitsstand, keine APP- oder Publikationsfreigabe.**
 
 Operativer Auftrag: [LAB-IC01 #24](https://github.com/OliverMerx/cair4_andy_game_v3/issues/24). Übergeordnete [Roadmap #13](https://github.com/OliverMerx/cair4_andy_game_v3/issues/13). Methodisches Fundament und Forschungsfragen Q01–Q32/T01–T07: [IC01-Konzept v0.2](ANDY_LAB_INTELLIGENCE_CONTINUITY_RESOURCE_DYNAMICS_01_2026-12-12.md). Dieser Status konkretisiert die dortigen Arbeitspakete; die bisherigen Methoden- und Evidenzregeln gelten weiter.
 
@@ -328,3 +328,32 @@ Container: Compile, 15/15 Fixtures, 100/1k/10k Vorlauf und 100k finaler Scriptla
 100k warm Median inkl./ohne Count (ms): recent20 1.600/0.298, Astra (26274 Treffer) 29.581/12.248, Claude (30239) 35.282/15.810, Paarung (9148) 71.219/36.258, Paarung+Config (1592) 15.083/5.128, rare (1) 0.203/0.046. 20 Pair+Config Ergebnis 17545B. Count-freier Pfad noch nicht in allen Fällen proportional zur Seitengröße; breite Paarungs-/Modellabfragen nächster Optimierungskandidat (Queryplan, sortiergebundene Keyset-Selektion, ohne Vollsortierung, Count getrennt). Kein pauschales <=5ms-Gate behauptet. 100k Indexaufbauanteil 874.542ms, Rebuild 2642.786ms, Update 1/10/100 Median 0.279/0.879/4.560ms (je 3, Inserts/Edits/Deletes), Disk-Reopen+Vokabular+erste Paarungssuche mit Count/JSON 88.066ms; Prozess-Peak-RSS 625303552B im 100k-Lauf inkl. Referenz/Rebuild, kein alleiniger Index-RSS. Keine Übertragung auf reale Replay-/Doctor-/Import-/Live-/UI-Zeiten.
 
 Native Ausführung unabhängig vom ANDY-Arbeitsordner: `/opt/anaconda3/envs/cair4_env/bin/python ~/Downloads/ANDY_IC01_SCALE01A.py --label MAC1 --repeat 20`. Größen standardmäßig 100/1k/10k/100k; Report ANDY_IC01_SCALE01A_MAC1_*.json in Downloads. Optional --sizes 100 1000 10000 oder --no-disk bei Ressourcenbedarf; dann 100k bzw. Reopen nicht abgenommen. Keine APP-/DB-Original-/VPS-/Sync-/Producer-/Kostenänderung, nur lokale synthetische Benchmark-Dateien. Nächstes Gate: native Auswertung, ggf. breite Suchpfade optimieren; AP1D Doctor-Quellenerschließung und SCALE-01B echte Aufbereitungs-/Wachstums-/Import-/Parallelitätsprüfung bleiben offen. R03.5, R05.6/7, R06/R07 offen.
+
+## 30. AP2 SCALE-01A – Native MAC1 PASS (14.12.2026)
+
+Bericht ANDY_IC01_SCALE01A_MAC1_20261214_073400_939786Z.json: Python 3.12.13, SQLite 3.53.2, arm64, source_01a SHA wie erwartet, 15/15 Fixtures, alle vier Größen passed, 36/36 Suchproben gleich, 12/12 Updategruppen gleich, quick_check bei allen Größen bestanden. Je Suchpfad 20 warme Wiederholungen; je Updategröße 3 tatsächliche Transaktionen mit vorgegebenem synthetischem Änderungsumfang. Keine native ANDY-Archivpopulation, Doctor-/Writer-/Live-/UI-Prüfung. 
+
+| Matches | Aufbau vorbereiteter Metadaten ms | SQLite inkl. Index Bytes | Pair+Config p95 mit/ohne Count ms | Update 1/10/100 Median ms |
+|---:|---:|---:|---:|---:|
+| 100 | 1.493 | 192512 | 0.077/0.070 | 0.098/0.261/1.763 |
+| 1000 | 15.823 | 1536000 | 0.218/0.203 | 0.107/0.301/2.000 |
+| 10000 | 150.963 | 14815232 | 0.679/0.445 | 0.128/0.342/2.159 |
+| 100000 | 1647.408 | 150405120 | 7.609/4.220 | 0.150/0.428/2.897 |
+
+Bei 10k alle neun gemessenen Suchproben mit Count/JSON p95 <=5ms (Maximum Pair 2.223ms), ebenso ohne Count (Maximum Pair 1.198ms); Ziel für vorbereitete lokale Suche im synthetischen Scope erreicht. Bei 100 Matches negativer No-Count-Probe p95 13.496ms/max16.829ms trotz Median0.023ms; Ausreißerursache unbekannt, kein durchgehendes Latenzversprechen.
+
+| 100k Probe | Treffer / zurückgegeben | Median mit/ohne Count ms | p95 mit/ohne Count ms |
+|---|---:|---:|---:|
+| recent20 | 100000/20 | 0.686/0.172 | 0.714/0.205 |
+| recent100 | 100000/100 | 1.376/0.830 | 1.389/0.896 |
+| astra | 26274/50 | 17.099/7.052 | 20.529/10.121 |
+| claude | 30239/50 | 21.269/8.950 | 24.817/12.071 |
+| pair | 9148/20 | 35.114/16.186 | 36.624/18.934 |
+| pair_config | 1592/20 | 7.218/2.900 | 7.609/4.220 |
+| cap4096 | 31913/20 | 1.567/1.160 | 1.600/1.220 |
+| rare | 1/1 | 0.042/0.031 | 0.065/0.040 |
+| negative | 0/0 | 0.027/0.019 | 0.038/0.032 |
+
+100k Python vorbereiteter Scan mit Count/JSON Median pair_config 58.206ms vs SQL 7.218ms (~8.06x), rare 54.112 vs0.0424ms (~1276x). Nicht mit 01A-Faktoren multiplizieren. 20 Pair+Config JSON 17545B, keine Eventevidenz/Tokenmessung. 100k initial SQLite 150405120B (150.4MB/143.4MiB), reine Projektion 121724928B, Zusatzindizes 28680192B (+23.56% zur Projektion, kein Gesamt-Archiv-Overhead). Prozess-Peak-RSS 593559552B inkl. Referenzdaten, Oracle, temporärem zweiten Index; kein isolierter Index-RSS. Indexaufbauanteil 591.319ms, synthetische Datengenerierung separat826.255ms, Vollrebuild1633.212ms, read-only Reopen+Vokabular+erste Pair-Query63.583ms (OS cache nicht geflusht). Updates 1 = ein Insert je Trial; 10/100 = gemischte Insert/Edit/Delete, Median0.428/2.897ms, n=3, vollständige Oracle-Validierung außerhalb Timer; kein realer Import-/Commit-/Durability-/E2E-Wert. 
+
+Nächste Empfehlung: AP1D Doctor-Quellenerschließung (scan_sources Restengpass aus 01C) priorisieren, da breite vorbereitete 100k-Suche bereits im zweistelligen ms-Bereich und 10k-Ziel erreicht. Optional gezielte SCALE-01A2-Optimierung breiter Modell-/Paarungspfade über EXPLAIN QUERY PLAN, sortiergebundene Keyset-Selektion und getrennten Count, nur bei messbarem Gewinn und identischer Semantik. SCALE-01B tatsächliche Aufbereitung/Import-/Parallelitätsprüfung, Explorer V0.2 und R03.5 bleiben offen. Keine neuen Batches in diesem Schritt. Kein APP-/DB-Original-/VPS-/Sync-/Producer-/Regel-/Kosten-Eingriff.
