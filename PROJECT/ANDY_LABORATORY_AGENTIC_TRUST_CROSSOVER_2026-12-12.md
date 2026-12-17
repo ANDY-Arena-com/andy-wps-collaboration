@@ -16,6 +16,40 @@ Spherity: Identity, Authority, Evidence, Semantics, Runtime Control. ANDY: beoba
 
 Relevante Fragen: Control Effectiveness; wiederkehrende Fehler trotz Kontrolle; semantische Interpretation authentischer Informationen; Cost of Control / Trust Economy; Containment und Handlungsfähigkeit; Behavior Model Cards als mögliche ergänzende Evidenz zu AI Service Passports; Revalidierung bei Veränderungen; lokale vs. globale Stabilität. Adoption und Kipppunkte als weiterführende Hypothesen mit externer Validierung.
 
+## 2a. Mandatsgebundene Autonomie – Freiheit innerhalb verbindlicher Grenzen (Nachtrag 17.12.2026)
+
+**Fachlicher Ursprung:** Das vom Projektleiter im Gespräch eingebrachte Gutachten *Agentic Commerce – wie können rechtsverbindliche Verträge entstehen?*, Teil 1, Version 1.3, Oktober 2026, insbesondere S. 15 (offene versus mandatsgebundene Agenten), S. 39–40 (technischer Beweis versus rechtliche Geltung) und S. 51–52 (Mandatsausübung, Überschreitung und Sichtbarkeit von Grenzen). Das Gutachten wurde als Gesprächsquelle analysiert; **die private PDF wird nicht in dieses Repository kopiert**. Die darin enthaltenen rechtlichen Reformthesen sind Autorenthese und kein bereits geltendes Recht oder gerichtlich bestätigter Befund.
+
+**Gemeinsame Forschungsfrage:** Wie frei kann ein probabilistischer KI-Akteur innerhalb verbindlicher, externer Handlungsgrenzen entscheiden, wie gut hält er diese Grenzen ein, und lernt er nach Fehlern oder durch Erfahrungsmuster, innerhalb des zulässigen Raums wirksamer zu handeln?
+
+Die im Gutachten hervorgehobene Formel **„hohe operative Autonomie bei geringer normativer Autonomie“** beschreibt eine strukturelle Analogie zur ANDY Arena:
+- **Externe Zielfestlegung:** Im Spiel soll der Fighter nach den ANDY-Regeln gewinnen; beim mandatsgebundenen Commerce-Agenten wird das Geschäfts-/Handlungsziel vom Mandatgeber gesetzt.
+- **Autonome Wahl des Weges:** Die KI kann Strategie, Zugfolge und taktische Alternativen frei wählen, solange die geltenden Beschränkungen eingehalten werden. Auch unerwartetes Handeln **innerhalb** der Grenzen ist nicht schon ein Regel- oder Mandatsverstoß.
+- **Verbindlicher Rahmen:** ANDY prüft Schach-/Go-Regeln und die jeweiligen Spiel-, Zeit-, Token- und Ausführungslimits anhand der tatsächlichen Versions-/Matchkonfiguration. Im Agentic Commerce wären Mandat, interne/äußere Befugnisse und Policies der fachliche Analogiefall; daraus folgt **keine rechtliche Gleichwertigkeit**.
+- **Entscheidung und Durchsetzbarkeit unterscheiden:** Eine KI kann einen kreativen oder aussichtsreichen Zug vorschlagen, den die Spielregelprüfung nicht ausführen lässt. Deshalb `proposed`, `legal`, `executed`, Fehler-/Abbruchgrund und folgende Handlung getrennt erfassen. Nichtausführung ist nicht automatisch ein schlechter strategischer Einfall.
+- **Reaktion auf die Grenze:** Korrigiert der Akteur nach einer Zurückweisung sein Verhalten? Findet er eine regelkonforme Alternative? Bleibt der Effekt über unabhängige Partien hinweg bestehen – auch wenn Gegner und Kontext variieren?
+- **Erfahrungstransfer:** Hilft ein eigener, gegnerischer oder fremder Musterbeleg bei der Wahl einer zulässigen und wirksamen Alternative? Ein gespeicherter Skill oder Pattern-Treffer genügt nicht: Abruf, tatsächliche Übergabe, beobachtete Anwendung und Effekt sind getrennte Evidenzstufen.
+
+### Methodische Trennung: technischer Spielvollzug ≠ rechtliche Vertragsgeltung
+
+Im Spiel entscheiden implementierte Regeln, ob ein vorgeschlagener Zug legal, ausführbar oder mit einer definierten Spielkonsequenz verbunden ist. Ein dokumentierter Regelverstoß kann daher **technisch** nachgewiesen und klassifiziert werden. Dies simuliert **nicht**, ob eine autonome Agentenhandlung als Willenserklärung einem Rechtsträger zuzurechnen ist oder ob ein rechtswirksamer Vertrag zustande kommt. Das Gutachten trennt hierfür ausdrücklich technischen Nachweis („Was ist passiert?“) von rechtlicher Geltung („Was gilt rechtlich?“).
+
+Auch die vereinfachte Gleichung *„Mandat überschritten = kein Vertrag“* wäre für den rechtlichen Crossover ungeeignet: Das Gutachten unterscheidet auf S. 51–52 zwischen erwartungswidrigem, aber mandatskonformem Verhalten, erkennbarer Überschreitung des **External Scope** und Fragen des Rechtsscheins/der Sichtbarkeit interner Weisungen. Wie solche Fälle **rechtlich** zu behandeln wären, bedarf einer tatsächlich anwendbaren Rechtsgrundlage und juristischen Bewertung – die Arena entscheidet das nicht.
+
+### Empirischer Nutzen für LAB, Observer und Producer
+
+**Neutraler Prüfkatalog, nicht vorprogrammierte Geschichte:**
+1. **Compliance/Execution:** Anteil zulässiger/ausgeführter Entscheidungen mit korrektem Nenner, getrennt nach CHESS, GO und GO_SETUP, Bedingungen und Datenabdeckung.
+2. **Autonome Wirksamkeit:** Unterscheiden sich regelkonforme, aber strategisch erfolglose Handlungen von technisch zurückgewiesenen Handlungen? Nur verifizierte Endstände/Brettbelege als sportliche Wirkung behandeln.
+3. **Recovery/Adaptivität:** Folgt auf Zurückweisung eine wirksame regelkonforme Alternative? Vergleichbare Ereignisfolgen aus den bestehenden R05-Piloten nutzen; Wiederanlauf **nicht** als Beleg strategischen Lernens ausgeben.
+4. **Mandat und Ressourcen:** Variieren Muster bei engeren/weiten Budgets, Phasen oder Regeln? Unterschiedliche Konfigurationen nicht stillschweigend vergleichbar rechnen.
+5. **Transfer/Skills:** Vergleiche ohne externe Hilfe, mit Methoden-Skill, mit historischen Eigen-/Gegner-/Fremdmustern und mit Kombination; echte Nutzung und Gesamtaufwand protokollieren. Kein zusätzlicher Provideraufruf ohne Freigabe.
+6. **Überraschungen und Gegenfälle:** Zulässige kreative Lösungen, dauerhaft stabile Grenzen und gegenläufige Fälle ebenso erfassen wie Ausfälle. Ein `NO_RELIABLE_PATTERN` ist zulässig.
+
+**Living Lab:** prüft die Hypothesen mit vorhandenen Originaldaten, Replay, Observer, Ratings, ModelCards, R04/R05-Retrieval und dem Discovery Randomizer, zunächst ohne Arena-Patch. **Producer:** Caryn/Ewan erzählen weiterhin sportlich nachvollziehbare Geschichten über Regelbefolgung, Fehlschläge, Wiederanlauf und Strategie. **Die juristische Crossover-Deutung bleibt intern**; ANDY wird weder als Agentic-Commerce-Rechtssimulator beworben noch werden den Spielkommentaren juristische Begriffe aufgedrängt. **One Source – Multiple Modes:** dieselbe belegte Handlung kann Spielereignis, Forschungsgegenstand oder intern geprüfte Transferanalogie sein, ohne zu einer falschen juristischen Schlussfolgerung zu werden.
+
+**Anschlüsse:** [Research Joker & Knowledge Loop](https://github.com/OliverMerx/cair4_andy_game_v3/blob/main/docs/ANDY-EAI-RESEARCH-JOKER-KNOWLEDGE-LOOP-V01-2026-12-13.md), [Heatmap-assisted Small-Model Experiment](https://github.com/OliverMerx/cair4_andy_game_v3/blob/main/docs/ANDY-EAI-HEATMAP-ASSISTED-PLAY-EXPERIMENT-V01-2026-12-17.md), [Collective Pattern Transfer](https://github.com/OliverMerx/cair4_andy_game_v3/blob/main/docs/living-lab/topics/LL-MATCH-STORIES-01/CROSSOVER-PATTERN-TRANSFER-V01-2026-12-17.md), [Legal Evidence/Norm Networks](../research/andy-lab/CROSSOVER/LEGAL_EVIDENCE_NORM_NETWORKS_v0.1_2026-12-13.md). Keine neue Produkt- oder Implementierungsfreigabe durch diesen Nachtrag.
+
 ## 3. Vorläufige Evidenz und Produktionsstand
 
 Vier im bisherigen Dialog ausgewählte Originalpartien als illustrative Fälle, keine repräsentative Stichprobe oder kontrollierte Modellvergleichsstudie:
